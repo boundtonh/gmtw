@@ -1,3 +1,5 @@
+import type { PromoQuote } from '@/lib/emails/EstimateEmailTeam'
+
 interface ItemizedLine {
   label: string
   price: number
@@ -36,8 +38,13 @@ interface EstimateData {
 
 export function buildCustomerEmailHtml(
   data: EstimateData,
-  quotePrice: { min: number; max: number; itemized: ItemizedLine[] }
+  quotePrice: { min: number; max: number; itemized: ItemizedLine[] },
+  promoQuote: PromoQuote | null = null
 ): string {
+  const pct = promoQuote ? Math.round(promoQuote.promo.customDiscount * 100) : 0
+  const introHtml = promoQuote
+    ? `Based on your specifications selected, your estimated price range is <strong>${formatPrice(quotePrice.min)} – ${formatPrice(quotePrice.max)}</strong>. As part of our <strong>${promoQuote.promo.headline}</strong>, you'll save ${pct}% — bringing your holiday price to <strong>${formatPrice(promoQuote.min)} – ${formatPrice(promoQuote.max)}</strong>. Scroll down to view an itemized list of your selections and your holiday coupon. A member of our team will call you shortly to confirm your specifications.`
+    : `Based on your specifications selected, you can expect to be in <strong>${formatPrice(quotePrice.min)} – ${formatPrice(quotePrice.max)}</strong>. This price could be less based on a variety of factors: current promotions, sales, multi piece orders, veteran discounts & more. Scroll down to view an itemized list of your selections, and how they may affect pricing. A member of our team will reach out shortly to verify the accuracy of your online estimate.`
 
   // Build selections grid (only show non-empty selections)
   const selections = [
@@ -119,7 +126,7 @@ export function buildCustomerEmailHtml(
               </h1>
 
               <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.6; color: #1A3D21;">
-                Based on your specifications selected, you can expect to be in <strong>${formatPrice(quotePrice.min)} – ${formatPrice(quotePrice.max)}</strong>. This price could be less based on a variety of factors: current promotions, sales, multi piece orders, veteran discounts & more. Scroll down to view an itemized list of your selections, and how they may affect pricing. A member of our team will reach out shortly to verify the accuracy of your online estimate.
+                ${introHtml}
               </p>
 
               <!-- Your Selections Section -->
@@ -233,15 +240,49 @@ export function buildCustomerEmailHtml(
               <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
                 <tr>
                   <td style="background-color: #009440; border-radius: 8px; padding: 32px 20px; text-align: center;">
+                    ${promoQuote ? `
+                    <p style="margin: 0 0 12px 0; font-size: 13px; color: #FFFFFF; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500;">
+                      Your Holiday Price Range
+                    </p>
+                    <p style="margin: 0 0 8px 0; font-size: 18px; color: #C8DFC0; text-decoration: line-through;">
+                      ${formatPrice(quotePrice.min)} – ${formatPrice(quotePrice.max)}
+                    </p>
+                    <p style="margin: 0; font-size: 32px; font-weight: bold; color: #FFFFFF;">
+                      ${formatPrice(promoQuote.min)} – ${formatPrice(promoQuote.max)}
+                    </p>
+                    <p style="margin: 10px 0 0 0; font-size: 13px; color: #FFFFFF;">
+                      Includes your ${pct}% holiday discount
+                    </p>` : `
                     <p style="margin: 0 0 12px 0; font-size: 13px; color: #FFFFFF; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500;">
                       Your Estimated Price Range
                     </p>
                     <p style="margin: 0; font-size: 32px; font-weight: bold; color: #FFFFFF;">
                       ${formatPrice(quotePrice.min)} – ${formatPrice(quotePrice.max)}
-                    </p>
+                    </p>`}
                   </td>
                 </tr>
               </table>
+
+              ${promoQuote ? `
+              <!-- Holiday Coupon -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 32px;">
+                <tr>
+                  <td style="border: 2px dashed #009440; border-radius: 8px; padding: 24px 20px; text-align: center; background-color: #EFF5EC;">
+                    <p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; color: #009440; letter-spacing: 0.12em; text-transform: uppercase;">
+                      ${promoQuote.promo.headline} Coupon
+                    </p>
+                    <p style="margin: 0 0 8px 0; font-size: 26px; font-family: Georgia, serif; color: #1A3D21;">
+                      ${pct}% Off Your Custom Piece
+                    </p>
+                    <p style="margin: 0 0 12px 0; font-size: 13px; color: #1A3D21;">
+                      ${promoQuote.promo.couponTerms} Show this email or mention it when you speak with our team.
+                    </p>
+                    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6B7066;">
+                      A member of our team will call to confirm your specifications. Final pricing is subject to change based on confirmed details, materials, and availability.
+                    </p>
+                  </td>
+                </tr>
+              </table>` : ''}
 
               <!-- Validity Notice -->
               <p style="margin: 0 0 8px 0; font-size: 13px; color: #1A3D21; text-align: center;">

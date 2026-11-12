@@ -17,3 +17,34 @@ export interface Location {
   phone: string
   coords: { lat: number; lng: number }
 }
+
+export interface PromotionOffer {
+  value: string
+  label: string
+}
+
+export type PromotionChoiceValue = 'custom' | 'inventory' | 'not-sure'
+
+export interface PromotionChoice {
+  value: PromotionChoiceValue
+  title: string
+  subtitle: string
+}
+
+export interface Promotion {
+  /** Unique id — passed through URLs/API and used for attribution */
+  id: string
+  enabled: boolean
+  /** ISO date (YYYY-MM-DD). Promo hides automatically after this date. */
+  endsAt?: string
+  label: string
+  headline: string
+  barText: string
+  offers: PromotionOffer[]
+  redeemHref: string
+  redeemLabel: string
+  /** Fractional discount applied to custom estimates, e.g. 0.10 */
+  customDiscount: number
+  couponTerms: string
+  choices: PromotionChoice[]
+}

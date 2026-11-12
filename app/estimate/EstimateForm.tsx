@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 declare global {
   interface Window {
@@ -13,6 +14,8 @@ import { Container } from '@/components/layout/Container'
 import { ThumbnailGrid } from '@/components/estimate/ThumbnailGrid'
 import { DimensionInput } from '@/components/estimate/DimensionInput'
 import { cn } from '@/lib/utils'
+import { getActivePromotion } from '@/lib/promotions'
+import type { Promotion } from '@/lib/types'
 
 export interface EstimateFormData {
   furnitureType: string
@@ -36,6 +39,7 @@ export interface EstimateFormData {
   hearAboutUs?: string
   notes: string
   website?: string // honeypot — must stay empty
+  promo?: string
 }
 
 interface SelectionCard {
@@ -212,6 +216,18 @@ function pushStepEvent(stepNumber: number, stepName: string) {
   })
 }
 
+// ─── Promo param reader ──────────────────────────────────────────────────────
+// Isolated in its own Suspense boundary so useSearchParams doesn't opt the
+// whole estimator out of static rendering.
+function PromoParamReader({ onPromo }: { onPromo: (promo: Promotion | null) => void }) {
+  const searchParams = useSearchParams()
+  const promoParam = searchParams.get('promo')
+  useEffect(() => {
+    onPromo(getActivePromotion(promoParam))
+  }, [promoParam, onPromo])
+  return null
+}
+
 // ─── Selection Chip Component ─────────────────────────────────────────────────
 
 function SelectionChip({
@@ -265,6 +281,7 @@ export function EstimateForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [promo, setPromo] = useState<Promotion | null>(null)
   const {
     register,
     control,
@@ -384,7 +401,7 @@ export function EstimateForm() {
       const response = await fetch('/api/estimate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, promo: promo?.id }),
       })
 
       const result = await response.json()
@@ -397,7 +414,7 @@ export function EstimateForm() {
 
       pushStepEvent(7, STEPS[6].trackingName)
       window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({ event: 'estimator_submitted' })
+      window.dataLayer.push({ event: 'estimator_submitted', ...(promo ? { promo_id: promo.id } : {}) })
       setSubmitSuccess(true)
       window.scrollTo({ top: 0, behavior: 'smooth' })
       setIsSubmitting(false)
@@ -428,6 +445,9 @@ export function EstimateForm() {
 
   return (
     <div ref={formTopRef} className="min-h-screen bg-gmt-offwhite py-12 md:py-16">
+      <Suspense fallback={null}>
+        <PromoParamReader onPromo={setPromo} />
+      </Suspense>
       <Container>
         {/* Step indicator dots */}
         <div className="flex justify-center gap-3 mb-12">
@@ -472,7 +492,9 @@ export function EstimateForm() {
                 </svg>
                 <h2 className="font-display text-3xl text-gmt-forest">Estimate Received!</h2>
                 <p className="font-body text-gmt-stone">
-                  Check your email — your price estimate and a full breakdown of your selections are on their way. A member of our team will follow up shortly to confirm the details.
+                  {promo
+                    ? `Check your email — your estimate with your ${Math.round(promo.customDiscount * 100)}% holiday discount and your coupon are on their way. A member of our team will call shortly to confirm the details.`
+                    : 'Check your email — your price estimate and a full breakdown of your selections are on their way. A member of our team will follow up shortly to confirm the details.'}
                 </p>
               </div>
             )}
@@ -502,11 +524,27 @@ export function EstimateForm() {
               </div>
             )}
 
-            <h2 id="step-heading" className="font-display text-3xl md:text-4xl text-gmt-forest mb-10 text-center">
+            {promo && (
+              <p className="mb-3 text-center font-body text-xs font-semibold uppercase tracking-[0.12em] text-gmt-green">
+                {promo.headline} · {Math.round(promo.customDiscount * 100)}% Off Applied
+              </p>
+            )}
+            <h2
+              id="step-heading"
+              className={cn(
+                'font-display text-3xl md:text-4xl text-gmt-forest text-center',
+                promo && currentStep === 0 ? 'mb-4' : 'mb-10'
+              )}
+            >
               {STEPS[currentStep].title.split('<br>').map((line, idx) => (
                 <div key={idx}>{line}</div>
               ))}
             </h2>
+            {promo && currentStep === 0 && (
+              <p className="mx-auto mb-10 max-w-md text-center font-body text-sm text-gmt-stone">
+                Your holiday price and {Math.round(promo.customDiscount * 100)}% off coupon will be emailed to you. {promo.couponTerms}
+              </p>
+            )}
 
             {/* ── Step 0: Introduction & Dimensions ── */}
             {currentStep === 0 && (
@@ -882,6 +920,11 @@ export function EstimateForm() {
             {/* ── Step 6: Your Information ── */}
             {currentStep === 6 && (
               <div className="space-y-6 max-w-xl mx-auto">
+                {promo && (
+                  <p className="rounded-sm border-2 border-dashed border-gmt-green bg-gmt-mist px-4 py-3 text-center font-body text-sm text-gmt-forest">
+                    <strong>{promo.headline}:</strong> your emailed estimate will include your {Math.round(promo.customDiscount * 100)}% off holiday price and coupon. {promo.couponTerms}
+                  </p>
+                )}
                 <p className="font-body text-gmt-stone text-base mb-6 text-center leading-relaxed">
                   A general price range will be sent to you via email based on your specs. A member of our sales team will be in touch with you shortly to confirm the estimate. The above prices are based on the parameters you put in. It could change based on discounts available, errors in specifications input. These are general prices, but are very close. Your final estimate is valid for 30 days.
                 </p>

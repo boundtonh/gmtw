@@ -3,6 +3,7 @@ import { headers } from 'next/headers'
 import { checkRateLimit } from '@/lib/rateLimit'
 import { buildTeamEmailHtml } from '@/lib/emails/EstimateEmailTeam'
 import { buildCustomerEmailHtml } from '@/lib/emails/EstimateEmailCustomer'
+import { getActivePromotion } from '@/lib/promotions'
 
 function sanitizeHeader(s: string) {
   return s.replace(/[\r\n\0]/g, '').trim()
@@ -107,22 +108,34 @@ export async function POST(request: Request) {
 
     const quotePrice = calculatePrice(data)
 
+    // Promo is validated server-side — the client can't grant itself a discount
+    const promo = getActivePromotion(data.promo)
+    const promoQuote = promo
+      ? {
+          promo,
+          min: Math.round(quotePrice.min * (1 - promo.customDiscount)),
+          max: Math.round(quotePrice.max * (1 - promo.customDiscount)),
+        }
+      : null
+
     // Send one team email with CC
     const resend = new Resend(process.env.RESEND_API_KEY)
     await resend.emails.send({
       from: 'Green Mountain Tableworx <estimates@greenmountaintable.com>',
       to: 'jamie@greenmountaintable.com',
       cc: ['nikki@greenmountaintable.com', 'contact@inboundnh.com'],
-      subject: `New Estimate Request — ${sanitizeHeader(data.name)}`,
-      html: buildTeamEmailHtml(data, quotePrice),
+      subject: `${promo ? '[Holiday Promo] ' : ''}New Estimate Request — ${sanitizeHeader(data.name)}`,
+      html: buildTeamEmailHtml(data, quotePrice, promoQuote),
     })
 
     // Send email to customer
     await resend.emails.send({
       from: 'Green Mountain Tableworx <estimates@greenmountaintable.com>',
       to: data.email,
-      subject: 'Your Green Mountain Tableworx Estimate',
-      html: buildCustomerEmailHtml(data, quotePrice),
+      subject: promo
+        ? `Your Green Mountain Tableworx Estimate + ${Math.round(promo.customDiscount * 100)}% Holiday Savings`
+        : 'Your Green Mountain Tableworx Estimate',
+      html: buildCustomerEmailHtml(data, quotePrice, promoQuote),
     })
 
     return Response.json({

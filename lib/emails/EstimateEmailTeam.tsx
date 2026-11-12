@@ -1,3 +1,12 @@
+import type { Promotion } from '@/lib/types'
+import { promoSourceBannerHtml } from '@/lib/emails/PromoLeadEmails'
+
+export interface PromoQuote {
+  promo: Promotion
+  min: number
+  max: number
+}
+
 function fmt(value: string | undefined) {
   if (!value) return '—'
   return value.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
@@ -11,8 +20,12 @@ function formatPrice(price: number) {
   return `$${price.toLocaleString()}`
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function buildTeamEmailHtml(data: any, quotePrice: { min: number; max: number }): string {
+export function buildTeamEmailHtml(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  data: any,
+  quotePrice: { min: number; max: number },
+  promoQuote: PromoQuote | null = null
+): string {
   const deliveryLabel =
     data.deliveryOption === 'pickup-concord'
       ? 'Pickup — Concord, NH'
@@ -33,6 +46,8 @@ export function buildTeamEmailHtml(data: any, quotePrice: { min: number; max: nu
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="font-family:Arial,sans-serif;background:#FAFAF7;margin:0;padding:0">
   <div style="max-width:700px;margin:0 auto;padding:40px 20px">
+
+    ${promoQuote ? promoSourceBannerHtml(promoQuote.promo, `${Math.round(promoQuote.promo.customDiscount * 100)}% Off Custom Piece`) : ''}
 
     <h1 style="color:#009440;font-size:26px;margin:0 0 6px 0">New Estimate Request</h1>
     <p style="color:#6B7066;font-size:14px;margin:0 0 30px 0">From: <strong>${escape(data.name)}</strong></p>
@@ -70,7 +85,11 @@ export function buildTeamEmailHtml(data: any, quotePrice: { min: number; max: nu
     <!-- Price -->
     <div style="background:#009440;color:white;padding:20px;border-radius:4px;margin-bottom:30px;text-align:center">
       <h2 style="color:white;font-size:18px;margin:0 0 10px 0">Estimated Price Range</h2>
-      <p style="font-size:26px;font-weight:bold;margin:0">${formatPrice(quotePrice.min)} — ${formatPrice(quotePrice.max)}</p>
+      ${promoQuote ? `
+      <p style="font-size:18px;margin:0 0 6px 0;text-decoration:line-through;opacity:0.75">${formatPrice(quotePrice.min)} — ${formatPrice(quotePrice.max)}</p>
+      <p style="font-size:26px;font-weight:bold;margin:0">${formatPrice(promoQuote.min)} — ${formatPrice(promoQuote.max)}</p>
+      <p style="font-size:13px;margin:8px 0 0 0">Holiday price quoted to customer (${Math.round(promoQuote.promo.customDiscount * 100)}% off)</p>` : `
+      <p style="font-size:26px;font-weight:bold;margin:0">${formatPrice(quotePrice.min)} — ${formatPrice(quotePrice.max)}</p>`}
     </div>
 
     ${data.notes ? `

@@ -79,7 +79,12 @@ const MEGA_MENU_ITEMS = [
   { label: 'Wall Art & Signage',         href: '/wall-art-signage',          slug: 'wall-art-signage' },
 ]
 
-export function Header() {
+interface HeaderProps {
+  /** False when the mobile TopBanner is hidden, so the header sits flush at the top */
+  hasTopBanner?: boolean
+}
+
+export function Header({ hasTopBanner = true }: HeaderProps) {
   const pathname = usePathname()
   const scrolled = useScrolled(80)
   const isHomepage = pathname === '/'
@@ -133,7 +138,8 @@ export function Header() {
     <>
       <header
         className={cn(
-          'fixed top-[54px] lg:top-0 left-0 right-0 z-40 transition-colors duration-300',
+          'fixed lg:top-0 left-0 right-0 z-40 transition-colors duration-300',
+          hasTopBanner ? 'top-[54px]' : 'top-0',
           isSolid ? 'bg-gmt-charcoal' : 'bg-transparent'
         )}
       >
@@ -332,7 +338,10 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed left-0 right-0 bottom-0 top-[54px] lg:top-0 z-50 bg-gmt-charcoal flex flex-col overflow-y-auto"
+            className={cn(
+              'fixed left-0 right-0 bottom-0 lg:top-0 z-50 bg-gmt-charcoal flex flex-col overflow-y-auto',
+              hasTopBanner ? 'top-[54px]' : 'top-0'
+            )}
           >
             {/* Top bar */}
             <div className="flex items-center justify-between px-6 py-3 flex-shrink-0">
