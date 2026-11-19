@@ -4,6 +4,7 @@ import { Container } from '@/components/layout/Container'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { PhoneLink } from '@/components/ui/PhoneLink'
+import { getLocation } from '@/lib/locations'
 
 interface SingleShowroomSpotProps {
   slug: 'concord-nh' | 'smithfield-ri'
@@ -40,6 +41,8 @@ export function SingleShowroomSpot({
   bodyText,
   hideEstimateLink = false,
 }: SingleShowroomSpotProps) {
+  const hours = getLocation(slug)?.hours
+
   return (
     <section id="showroom" className="bg-gmt-green py-16 scroll-mt-20">
       <Container>
@@ -90,6 +93,16 @@ export function SingleShowroomSpot({
                     className="font-body text-white text-base hover:text-gmt-green transition-colors duration-200"
                   />
                 </div>
+
+                {hours && (
+                  <div className="flex gap-3 mt-4">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/90 flex-shrink-0 mt-0.5" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 6v6l4 2" />
+                    </svg>
+                    <p className="font-body text-white text-base">{hours}</p>
+                  </div>
+                )}
 
                 <div className="flex gap-3 mt-4">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/90 flex-shrink-0 mt-0.5" aria-hidden="true">

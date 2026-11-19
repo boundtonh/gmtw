@@ -1,6 +1,8 @@
 'use client'
 
+import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { recordTouch } from '@/lib/attribution'
 import { TopBanner } from '@/components/layout/TopBanner'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -20,6 +22,12 @@ const matches = (pathname: string, prefixes: string[]) =>
 
 export function MainChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+
+  // Record first/last touch once per full page load (landing page)
+  useEffect(() => {
+    recordTouch()
+  }, [])
+
   const showChrome = !matches(pathname, CHROMELESS_PREFIXES)
   const showPromo = !matches(pathname, NO_PROMO_PREFIXES)
   const showTopBanner = showChrome && !matches(pathname, NO_TOP_BANNER_PREFIXES)

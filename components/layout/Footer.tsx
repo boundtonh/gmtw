@@ -132,6 +132,9 @@ export function Footer() {
                     number={loc.phone}
                     className="font-body text-gmt-stone text-sm hover:text-white transition-colors duration-200 mt-1 block"
                   />
+                  {loc.hours && (
+                    <p className="font-body text-gmt-stone text-sm mt-1">{loc.hours}</p>
+                  )}
                 </div>
               ))}
               <p className="font-body text-gmt-stone text-sm">

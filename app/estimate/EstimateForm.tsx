@@ -15,6 +15,7 @@ import { ThumbnailGrid } from '@/components/estimate/ThumbnailGrid'
 import { DimensionInput } from '@/components/estimate/DimensionInput'
 import { cn } from '@/lib/utils'
 import { getActivePromotion } from '@/lib/promotions'
+import { getAttribution } from '@/lib/attribution'
 import type { Promotion } from '@/lib/types'
 
 export interface EstimateFormData {
@@ -401,7 +402,7 @@ export function EstimateForm() {
       const response = await fetch('/api/estimate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, promo: promo?.id }),
+        body: JSON.stringify({ ...data, promo: promo?.id, attribution: getAttribution() }),
       })
 
       const result = await response.json()

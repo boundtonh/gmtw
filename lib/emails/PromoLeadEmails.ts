@@ -1,6 +1,7 @@
 import type { Location, Promotion } from '@/lib/types'
 import { locations } from '@/lib/locations'
-import { PROMO_OFFER_LABELS } from '@/lib/promotions'
+import { inventoryFurnitureLabel, PROMO_OFFER_LABELS } from '@/lib/promotions'
+import { buildAttributionHtml, type Attribution } from '@/lib/attribution'
 
 export interface PromoLeadData {
   name: string
@@ -8,6 +9,7 @@ export interface PromoLeadData {
   phone: string
   showroom: string
   comments?: string
+  furnitureType?: string
   offer: 'inventory' | 'not-sure'
 }
 
@@ -32,7 +34,11 @@ export function promoSourceBannerHtml(promo: Promotion, offerLabel: string): str
     </div>`
 }
 
-export function buildPromoLeadTeamEmailHtml(data: PromoLeadData, promo: Promotion): string {
+export function buildPromoLeadTeamEmailHtml(
+  data: PromoLeadData,
+  promo: Promotion,
+  attribution: Attribution | null = null
+): string {
   const showroom = findShowroom(data.showroom)
   const offerLabel = PROMO_OFFER_LABELS[data.offer]
   return `
@@ -49,8 +55,10 @@ export function buildPromoLeadTeamEmailHtml(data: PromoLeadData, promo: Promotio
     <p><strong>Preferred Showroom:</strong> ${showroom ? `${showroom.city}, ${showroom.state}` : '—'}</p>
     <p><strong>Offer Selected:</strong> ${escape(offerLabel)}</p>
     <hr style="border:none;border-top:1px solid #C8DFC0;margin:24px 0" />
-    <h3 style="color:#1A3D21">Comments</h3>
+    ${data.offer === 'inventory' ? `<p><strong>Furniture Type:</strong> ${escape(inventoryFurnitureLabel(data.furnitureType ?? '') ?? 'Not selected')}</p>` : ''}
+    <h3 style="color:#1A3D21">${data.offer === 'inventory' ? 'Furniture Details' : 'Comments'}</h3>
     <p>${data.comments ? escape(data.comments).replace(/\n/g, '<br />') : '<em>None provided</em>'}</p>
+    ${attribution ? buildAttributionHtml(attribution) : ''}
   </div>
 </body>
 </html>`.trim()
@@ -86,7 +94,7 @@ export function buildPromoLeadCustomerEmailHtml(data: PromoLeadData, promo: Prom
                 showroom
                   ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0;"><tr><td style="background-color:#EFF5EC;border-radius:8px;padding:20px;">
                       <p style="margin:0 0 6px 0;font-size:11px;font-weight:bold;letter-spacing:0.12em;text-transform:uppercase;color:#6B7066;">Your showroom</p>
-                      <p style="margin:0;font-size:15px;line-height:1.6;"><strong>${showroom.name}</strong><br>${showroom.address}, ${showroom.city}, ${showroom.state} ${showroom.zip}<br>${showroom.phone}</p>
+                      <p style="margin:0;font-size:15px;line-height:1.6;"><strong>${showroom.name}</strong><br>${showroom.address}, ${showroom.city}, ${showroom.state} ${showroom.zip}<br>${showroom.phone}${showroom.hours ? `<br>Hours: ${showroom.hours}` : ''}</p>
                     </td></tr></table>`
                   : ''
               }

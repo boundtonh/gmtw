@@ -78,6 +78,16 @@ export function ShowroomsStrip() {
                       />
                     </div>
 
+                    {loc.hours && (
+                      <div className="flex gap-3 mt-4">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/90 flex-shrink-0 mt-0.5" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                      </svg>
+                        <p className="font-body text-white text-base">{loc.hours}</p>
+                      </div>
+                    )}
+
                     <div className="flex gap-3 mt-4">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/90 flex-shrink-0 mt-0.5" aria-hidden="true">
                         <polygon points="3 11 22 2 13 21 11 13 3 11" />

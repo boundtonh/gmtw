@@ -10,6 +10,7 @@ export const locations: Location[] = [
     zip: '03301',
     phone: '(603) 565-5483',
     coords: { lat: 43.2081, lng: -71.5376 },
+    hours: 'Tuesday – Saturday, 10am – 5pm',
   },
   {
     name: 'Smithfield, RI Showroom',

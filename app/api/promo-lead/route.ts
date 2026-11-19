@@ -1,8 +1,9 @@
 import { Resend } from 'resend'
 import { headers } from 'next/headers'
 import { checkRateLimit } from '@/lib/rateLimit'
-import { getActivePromotion, PROMO_OFFER_LABELS } from '@/lib/promotions'
+import { getActivePromotion, inventoryFurnitureLabel, PROMO_OFFER_LABELS } from '@/lib/promotions'
 import { locations } from '@/lib/locations'
+import { sanitizeAttribution } from '@/lib/attribution'
 import {
   buildPromoLeadCustomerEmailHtml,
   buildPromoLeadTeamEmailHtml,
@@ -42,7 +43,10 @@ export async function POST(request: Request) {
       email: str(body.email),
       phone: str(body.phone),
       showroom: str(body.showroom),
-      comments: str(body.comments),
+      comments: str(body.comments).slice(0, 5000),
+      // Only accept known options; ignored for "not sure" leads
+      furnitureType:
+        body.offer === 'inventory' && inventoryFurnitureLabel(str(body.furnitureType)) ? str(body.furnitureType) : '',
       offer: body.offer,
     }
 
@@ -63,7 +67,7 @@ export async function POST(request: Request) {
       to: ['jamie@greenmountaintable.com', 'nikki@greenmountaintable.com', 'contact@inboundnh.com'],
       replyTo: data.email,
       subject: `[Holiday Promo] ${PROMO_OFFER_LABELS[data.offer]} — ${sanitizeHeader(data.name)}`,
-      html: buildPromoLeadTeamEmailHtml(data, promo),
+      html: buildPromoLeadTeamEmailHtml(data, promo, sanitizeAttribution(body.attribution)),
     })
 
     await resend.emails.send({

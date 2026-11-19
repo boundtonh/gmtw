@@ -42,3 +42,16 @@ export const PROMO_OFFER_LABELS: Record<string, string> = {
   inventory: 'Up to 25% Off Inventory',
   'not-sure': 'Not Sure Yet',
 }
+
+/** Furniture options on the inventory redemption form */
+export const INVENTORY_FURNITURE_TYPES = [
+  { value: 'dining-table', label: 'Dining Table' },
+  { value: 'coffee-table', label: 'Coffee Table' },
+  { value: 'kitchen-island', label: 'Kitchen Island' },
+  { value: 'bar', label: 'Bar' },
+  { value: 'other', label: 'Other' },
+] as const
+
+export function inventoryFurnitureLabel(value: string): string | null {
+  return INVENTORY_FURNITURE_TYPES.find((t) => t.value === value)?.label ?? null
+}

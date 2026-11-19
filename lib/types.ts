@@ -16,6 +16,8 @@ export interface Location {
   zip: string
   phone: string
   coords: { lat: number; lng: number }
+  /** Display hours, e.g. "Tuesday – Saturday, 10am – 5pm". Omit if not confirmed. */
+  hours?: string
 }
 
 export interface PromotionOffer {

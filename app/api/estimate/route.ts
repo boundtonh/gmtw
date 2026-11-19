@@ -4,6 +4,7 @@ import { checkRateLimit } from '@/lib/rateLimit'
 import { buildTeamEmailHtml } from '@/lib/emails/EstimateEmailTeam'
 import { buildCustomerEmailHtml } from '@/lib/emails/EstimateEmailCustomer'
 import { getActivePromotion } from '@/lib/promotions'
+import { sanitizeAttribution } from '@/lib/attribution'
 
 function sanitizeHeader(s: string) {
   return s.replace(/[\r\n\0]/g, '').trim()
@@ -125,7 +126,7 @@ export async function POST(request: Request) {
       to: 'jamie@greenmountaintable.com',
       cc: ['nikki@greenmountaintable.com', 'contact@inboundnh.com'],
       subject: `${promo ? '[Holiday Promo] ' : ''}New Estimate Request — ${sanitizeHeader(data.name)}`,
-      html: buildTeamEmailHtml(data, quotePrice, promoQuote),
+      html: buildTeamEmailHtml(data, quotePrice, promoQuote, sanitizeAttribution(data.attribution)),
     })
 
     // Send email to customer

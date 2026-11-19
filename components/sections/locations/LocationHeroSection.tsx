@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { HeroVideo } from '@/components/layout/HeroVideo'
 import { FadeUp } from '@/components/ui/FadeUp'
 import { PhoneLink } from '@/components/ui/PhoneLink'
+import { locations } from '@/lib/locations'
 
 interface LocationHeroSectionProps {
   headline: string
@@ -27,6 +28,8 @@ export function LocationHeroSection({
   otherCity,
   otherState,
 }: LocationHeroSectionProps) {
+  const hours = locations.find((l) => l.city === city && l.state === state)?.hours
+
   return (
     <section className="relative h-screen min-h-[600px] overflow-hidden">
       <HeroVideo />
@@ -88,6 +91,11 @@ export function LocationHeroSection({
               className="font-body text-sm text-gmt-green hover:text-white transition-colors duration-200"
             />
           </div>
+          {hours && (
+            <p className="font-body text-sm text-white/70 mt-2">
+              <span className="text-white/90 font-medium">Showroom hours:</span> {hours}
+            </p>
+          )}
           <p className="font-body text-xs text-white/40 tracking-[0.15em] uppercase mt-3">
             Also serving {otherCity}, {otherState} &nbsp;·&nbsp; In-home delivery across New England
           </p>

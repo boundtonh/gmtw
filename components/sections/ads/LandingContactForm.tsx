@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Container } from '@/components/layout/Container'
 import { cn } from '@/lib/utils'
+import { getAttribution } from '@/lib/attribution'
 
 declare global {
   interface Window {
@@ -40,7 +41,7 @@ export function LandingContactForm({ showroomNote }: LandingContactFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, city: '' }),
+        body: JSON.stringify({ ...formData, city: '', attribution: getAttribution() }),
       })
 
       if (!response.ok) {

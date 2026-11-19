@@ -1,5 +1,6 @@
 import type { Promotion } from '@/lib/types'
 import { promoSourceBannerHtml } from '@/lib/emails/PromoLeadEmails'
+import { buildAttributionHtml, type Attribution } from '@/lib/attribution'
 
 export interface PromoQuote {
   promo: Promotion
@@ -24,7 +25,8 @@ export function buildTeamEmailHtml(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any,
   quotePrice: { min: number; max: number },
-  promoQuote: PromoQuote | null = null
+  promoQuote: PromoQuote | null = null,
+  attribution: Attribution | null = null
 ): string {
   const deliveryLabel =
     data.deliveryOption === 'pickup-concord'
@@ -98,6 +100,8 @@ export function buildTeamEmailHtml(
       <h2 style="color:#1A3D21;font-size:16px;margin:0 0 10px 0">Additional Notes</h2>
       <p style="color:#6B7066;font-size:14px;line-height:1.6;margin:0;white-space:pre-wrap">${escape(data.notes).replace(/\n/g, '<br />')}</p>
     </div>` : ''}
+
+    ${attribution ? buildAttributionHtml(attribution) : ''}
 
     <hr style="border-color:#C8DFC0;margin:30px 0">
     <p style="color:#6B7066;font-size:12px;text-align:center;margin:0">Sent from Green Mountain Tableworx Instant Estimator</p>

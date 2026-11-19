@@ -6,6 +6,8 @@ import { useForm } from 'react-hook-form'
 import { trackPromo } from '@/components/ui/PromoBar'
 import { locations } from '@/lib/locations'
 import { cn } from '@/lib/utils'
+import { getAttribution } from '@/lib/attribution'
+import { INVENTORY_FURNITURE_TYPES } from '@/lib/promotions'
 import type { Promotion, PromotionChoiceValue } from '@/lib/types'
 
 interface HolidaySavingsFormProps {
@@ -17,6 +19,7 @@ interface PromoLeadFormData {
   email: string
   phone: string
   showroom: string
+  furnitureType: string
   comments: string
   website: string // honeypot — must stay empty
 }
@@ -36,7 +39,7 @@ export function HolidaySavingsForm({ promo }: HolidaySavingsFormProps) {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<PromoLeadFormData>({
-    defaultValues: { name: '', email: '', phone: '', showroom: '', comments: '', website: '' },
+    defaultValues: { name: '', email: '', phone: '', showroom: '', furnitureType: '', comments: '', website: '' },
   })
 
   const handleChoice = (value: PromotionChoiceValue) => {
@@ -54,7 +57,7 @@ export function HolidaySavingsForm({ promo }: HolidaySavingsFormProps) {
       const response = await fetch('/api/promo-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, promoId: promo.id, offer: choice }),
+        body: JSON.stringify({ ...data, promoId: promo.id, offer: choice, attribution: getAttribution() }),
       })
       if (!response.ok) {
         const body = await response.json().catch(() => ({}))
@@ -215,16 +218,33 @@ export function HolidaySavingsForm({ promo }: HolidaySavingsFormProps) {
           {errors.showroom && <p id="pl-showroom-error" className="mt-1 font-body text-xs text-red-700" role="alert">{errors.showroom.message}</p>}
         </fieldset>
 
+        {choice === 'inventory' && (
+          <fieldset role="radiogroup">
+            <legend className={labelClass}>What Kind of Live Edge Furniture Are You Looking For?</legend>
+            <div className="flex flex-wrap gap-3">
+              {INVENTORY_FURNITURE_TYPES.map((type) => (
+                <label
+                  key={type.value}
+                  className="flex min-h-[44px] cursor-pointer items-center rounded-full border border-gmt-stone/30 bg-white px-5 font-body text-sm text-gmt-charcoal transition-colors has-[:checked]:border-gmt-green has-[:checked]:bg-gmt-green has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gmt-green has-[:focus-visible]:ring-offset-2"
+                >
+                  <input type="radio" value={type.value} {...register('furnitureType')} className="sr-only" />
+                  {type.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         <div>
           <label htmlFor="pl-comments" className={labelClass}>
-            Comments
+            {choice === 'inventory' ? 'Furniture Details' : 'Comments'}
           </label>
           <textarea
             id="pl-comments"
             rows={4}
             placeholder={
               choice === 'inventory'
-                ? 'Any pieces you have your eye on? Size, style, or wood species?'
+                ? 'Tell us more about your project — size, number of seats, wood species, style, or a piece you saw in the showroom.'
                 : 'Tell us a little about what you’re looking for.'
             }
             {...register('comments')}

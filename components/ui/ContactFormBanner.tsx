@@ -10,6 +10,7 @@ declare global {
 import Image from 'next/image'
 import { Container } from '@/components/layout/Container'
 import { cn } from '@/lib/utils'
+import { getAttribution } from '@/lib/attribution'
 
 interface ContactFormBannerProps {
   headline: string
@@ -44,7 +45,7 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, attribution: getAttribution() }),
       })
 
       if (!response.ok) {

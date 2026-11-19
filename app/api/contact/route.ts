@@ -1,6 +1,7 @@
 import { Resend } from 'resend'
 import { headers } from 'next/headers'
 import { checkRateLimit } from '@/lib/rateLimit'
+import { buildAttributionHtml, sanitizeAttribution } from '@/lib/attribution'
 
 function escape(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -19,14 +20,15 @@ export async function POST(request: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY)
 
   try {
-    const { name, email, phone, city, project, hearAboutUs, website } = await request.json()
+    const { name, email, phone, city, project, hearAboutUs, website, attribution: rawAttribution } = await request.json()
+    const attribution = sanitizeAttribution(rawAttribution)
 
     // Honeypot — bots fill this, humans never see it
     if (website) {
       return Response.json({ success: true })
     }
 
-    if (!name || !email || !phone || !city || !project) {
+    if (!name || !email || !phone || !project) {
       return Response.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
@@ -39,11 +41,13 @@ export async function POST(request: Request) {
         <p><strong>Name:</strong> ${escape(name)}</p>
         <p><strong>Email:</strong> ${escape(email)}</p>
         <p><strong>Phone:</strong> ${escape(phone)}</p>
-        <p><strong>City:</strong> ${escape(city)}</p>
+        ${city ? `<p><strong>City:</strong> ${escape(city)}</p>` : ''}
         ${hearAboutUs ? `<p><strong>How They Heard About Us:</strong> ${escape(hearAboutUs)}</p>` : ''}
         <hr />
         <h3>Project Details:</h3>
         <p>${escape(project).replace(/\n/g, '<br />')}</p>
+        <hr />
+        ${buildAttributionHtml(attribution)}
       `,
     })
 
