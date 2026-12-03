@@ -61,7 +61,7 @@ export function Footer() {
               Green Mountain Tableworx
             </p>
             <div className="w-8 h-[2px] bg-gmt-green mb-4" />
-            <p className="font-body text-gmt-stone text-sm leading-relaxed mb-5">
+            <p className="font-body text-white/70 text-sm leading-relaxed mb-5">
               Handcrafted in New England.
             </p>
             <div className="flex items-center gap-4">
@@ -72,7 +72,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="text-gmt-stone hover:text-white transition-colors duration-200"
+                  className="text-white/70 hover:text-white transition-colors duration-200"
                 >
                   {social.icon}
                 </a>
@@ -88,7 +88,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-gmt-stone text-sm hover:text-white transition-colors duration-200"
+                    className="font-body text-white/70 text-sm hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -105,7 +105,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-body text-gmt-stone text-sm hover:text-white transition-colors duration-200"
+                    className="font-body text-white/70 text-sm hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </Link>
@@ -123,21 +123,21 @@ export function Footer() {
                   <p className="font-body text-white text-sm mb-1">
                     {loc.city}, {loc.state}
                   </p>
-                  <p className="font-body text-gmt-stone text-sm leading-relaxed">
+                  <p className="font-body text-white/70 text-sm leading-relaxed">
                     {loc.address}
                     <br />
                     {loc.city}, {loc.state} {loc.zip}
                   </p>
                   <PhoneLink
                     number={loc.phone}
-                    className="font-body text-gmt-stone text-sm hover:text-white transition-colors duration-200 mt-1 block"
+                    className="font-body text-white/70 text-sm hover:text-white transition-colors duration-200 mt-1 block"
                   />
                   {loc.hours && (
-                    <p className="font-body text-gmt-stone text-sm mt-1">{loc.hours}</p>
+                    <p className="font-body text-white/70 text-sm mt-1">{loc.hours}</p>
                   )}
                 </div>
               ))}
-              <p className="font-body text-gmt-stone text-sm">
+              <p className="font-body text-white/70 text-sm">
                 In-home delivery available across New England.
               </p>
             </div>
@@ -146,10 +146,10 @@ export function Footer() {
 
         {/* Bottom strip */}
         <div className="border-t border-gmt-sage/20 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-2">
-          <p className="font-body text-gmt-stone text-xs">
+          <p className="font-body text-white/70 text-xs">
             © {new Date().getFullYear()} Green Mountain Tableworx. All rights reserved.
           </p>
-          <p className="font-body text-gmt-stone text-xs">
+          <p className="font-body text-white/70 text-xs">
             Website by Inbound NH
           </p>
         </div>

@@ -185,7 +185,7 @@ export function LandingContactForm({ showroomNote }: LandingContactFormProps) {
                 {isSubmitting ? 'Sending...' : 'Get My Free Quote'}
               </button>
 
-              <p className="font-body text-xs text-white/40 text-center">
+              <p className="font-body text-xs text-white/60 text-center">
                 No obligation. We&apos;ll reach out within 24 hours.
               </p>
             </form>

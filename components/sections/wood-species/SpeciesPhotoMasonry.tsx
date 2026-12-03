@@ -13,7 +13,7 @@ export function SpeciesPhotoMasonry({ speciesName, photos, sectionTitle }: Speci
   return (
     <div>
       {sectionTitle && (
-        <h3 className="font-display text-2xl text-gmt-charcoal mb-6 mt-10">{sectionTitle}</h3>
+        <h2 className="font-display text-2xl text-gmt-charcoal mb-6 mt-10">{sectionTitle}</h2>
       )}
       <div className="columns-2 md:columns-3 gap-3 md:gap-4">
         {photos.map((photo) => {

@@ -115,6 +115,7 @@ export function ShowroomsStrip() {
                       allowFullScreen
                       referrerPolicy="no-referrer-when-downgrade"
                       src={LOCATION_MAPS[loc.slug]}
+                      title={`Map of the ${loc.city}, ${loc.state} showroom`}
                     />
                   </div>
                 )}

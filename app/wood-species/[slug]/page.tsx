@@ -40,7 +40,7 @@ export default function SpeciesDetailPage({ params }: { params: { slug: string }
       <section className="bg-gmt-forest pt-[220px] pb-16 lg:pt-[169px]">
         <Container>
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-sm text-white/50 mb-8">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-sm text-white/70 mb-8">
             <Link href="/" className="hover:text-white transition-colors duration-200">Home</Link>
             <span aria-hidden="true" className="text-white/30">/</span>
             <Link href="/wood-species" className="hover:text-white transition-colors duration-200">Wood Species</Link>
@@ -91,7 +91,7 @@ export default function SpeciesDetailPage({ params }: { params: { slug: string }
       {/* Bottom breadcrumb */}
       <section className="bg-gmt-offwhite py-6 border-t border-gmt-mist">
         <Container>
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-sm text-gmt-stone">
+          <nav aria-label="Breadcrumb (bottom of page)" className="flex items-center gap-2 font-body text-sm text-gmt-stone">
             <Link href="/" className="hover:text-gmt-charcoal transition-colors duration-200">Home</Link>
             <span aria-hidden="true" className="text-gmt-stone/40">/</span>
             <Link href="/wood-species" className="hover:text-gmt-charcoal transition-colors duration-200">Wood Species</Link>

@@ -86,7 +86,7 @@ export function PromoBar({ promo, pathname }: PromoBarProps) {
   if (!visible) return null
 
   return (
-    <>
+    <aside aria-label={promo.headline}>
       {/* Spacer so the fixed bar never covers the bottom of the footer */}
       <div className="h-14" aria-hidden="true" />
 
@@ -122,7 +122,7 @@ export function PromoBar({ promo, pathname }: PromoBarProps) {
         )}
 
         {expanded && (
-          <motion.aside
+          <motion.div
             key="promo-card"
             id="promo-card"
             role="dialog"
@@ -177,9 +177,9 @@ export function PromoBar({ promo, pathname }: PromoBarProps) {
             >
               {promo.redeemLabel}
             </Link>
-          </motion.aside>
+          </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </aside>
   )
 }

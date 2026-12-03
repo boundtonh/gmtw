@@ -7,7 +7,7 @@ export function SpeciesHero() {
     <section className="bg-gmt-forest pt-[220px] pb-16 lg:pt-[169px]">
       <Container>
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-sm text-white/50 mb-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-body text-sm text-white/70 mb-8">
           <Link href="/" className="hover:text-white transition-colors duration-200">Home</Link>
           <span aria-hidden="true" className="text-white/30">/</span>
           <span className="text-white/80">Wood Species</span>

@@ -10,5 +10,10 @@ export const metadata: Metadata = buildMetadata({
 })
 
 export default function EstimatePage() {
-  return <EstimateForm />
+  return (
+    <>
+      <h1 className="sr-only">Live Edge, River &amp; Ocean Table Price Calculator</h1>
+      <EstimateForm />
+    </>
+  )
 }

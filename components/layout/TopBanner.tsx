@@ -11,7 +11,7 @@ export function TopBanner() {
   const smsHref = `sms:+1${digits}?body=${SMS_BODY}`
 
   return (
-    <div className="block lg:hidden fixed top-0 left-0 right-0 z-50 bg-gmt-green">
+    <aside aria-label="Text us" className="block lg:hidden fixed top-0 left-0 right-0 z-50 bg-gmt-green">
       <div className="flex items-center justify-center py-[1.2rem] px-4">
         <a
           href={smsHref}
@@ -23,6 +23,6 @@ export function TopBanner() {
           Text us to get started
         </a>
       </div>
-    </div>
+    </aside>
   )
 }

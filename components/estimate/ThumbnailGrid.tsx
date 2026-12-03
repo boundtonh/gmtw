@@ -74,7 +74,7 @@ export function ThumbnailGrid({
                     <Image
                       src={option.img}
                       fill
-                      alt={option.label}
+                      alt=""
                       sizes="208px"
                       className="object-cover"
                     />
@@ -91,7 +91,7 @@ export function ThumbnailGrid({
                 <Image
                   src={option.img}
                   fill
-                  alt={option.label}
+                  alt=""
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className={objectClass}
                   style={option.objectPosition ? { objectPosition: option.objectPosition } : undefined}

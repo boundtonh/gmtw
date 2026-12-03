@@ -28,16 +28,16 @@ export function Testimonials() {
         <RevealOnScroll>
           <div className="w-12 h-px bg-gmt-green mb-4" />
           <h2 className="font-display text-4xl md:text-5xl text-gmt-forest">What Our Customers Say</h2>
-          <div className="flex flex-col sm:flex-row gap-8 mt-6">
-            <div>
-              <p className="font-display text-4xl md:text-5xl text-gmt-green">75+</p>
-              <p className="font-body text-sm text-gmt-stone uppercase tracking-[0.08em] mt-1">Five Star Reviews</p>
+          <dl className="flex flex-col sm:flex-row gap-8 mt-6">
+            <div className="flex flex-col-reverse">
+              <dt className="font-body text-sm text-gmt-stone uppercase tracking-[0.08em] mt-1">Five Star Reviews</dt>
+              <dd className="font-display text-4xl md:text-5xl text-gmt-green">75+</dd>
             </div>
-            <div>
-              <p className="font-display text-4xl md:text-5xl text-gmt-green">4.9</p>
-              <p className="font-body text-sm text-gmt-stone uppercase tracking-[0.08em] mt-1">Star Average</p>
+            <div className="flex flex-col-reverse">
+              <dt className="font-body text-sm text-gmt-stone uppercase tracking-[0.08em] mt-1">Star Average</dt>
+              <dd className="font-display text-4xl md:text-5xl text-gmt-green">4.9</dd>
             </div>
-          </div>
+          </dl>
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">

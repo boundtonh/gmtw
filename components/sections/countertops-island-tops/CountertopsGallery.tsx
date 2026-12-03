@@ -36,6 +36,7 @@ export function CountertopsGallery() {
     if (!mainRef.current) return
 
     const main = new Splide(mainRef.current, {
+      label: (mainRef.current as HTMLElement | null)?.dataset.label,
       type: 'loop',
       perPage: 1,
       perMove: 1,
@@ -53,6 +54,7 @@ export function CountertopsGallery() {
     mainSplideRef.current = main
 
     const thumbnails = new Splide(thumbRef.current!, {
+      label: (thumbRef.current as HTMLElement | null)?.dataset.label,
       type: 'slide',
       rewind: true,
       perPage: 5,
@@ -91,31 +93,31 @@ export function CountertopsGallery() {
   return (
     <section className="bg-gmt-cream py-16 md:py-20">
       <Container>
-        <div ref={mainRef} className="splide">
+        <div ref={mainRef} className="splide" aria-label="Countertop &amp; island top gallery" data-label="Countertop &amp; island top gallery">
           <div className="splide__track">
-            <ul className="splide__list">
+            <div className="splide__list">
               {GALLERY_IMAGES.map((image, index) => (
-                <li key={index} className="splide__slide cursor-pointer">
+                <div key={index} className="splide__slide cursor-pointer">
                   <div className="relative w-full aspect-square rounded-sm overflow-hidden">
                     <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="(max-width: 768px) 80vw, 40vw" />
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
-        <div ref={thumbRef} className="splide mt-8">
+        <div ref={thumbRef} className="splide mt-8" aria-label="Countertop &amp; island top gallery thumbnails" data-label="Countertop &amp; island top gallery thumbnails">
           <div className="splide__track">
-            <ul className="splide__list">
+            <div className="splide__list">
               {GALLERY_IMAGES.map((image, index) => (
-                <li key={index} className="splide__slide cursor-pointer">
+                <div key={index} className="splide__slide cursor-pointer">
                   <div className="relative w-full aspect-square rounded-sm overflow-hidden ring-2 ring-transparent hover:ring-gmt-green transition-all">
                     <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="(max-width: 768px) 20vw, 10vw" />
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </Container>

@@ -45,6 +45,7 @@ export function LiveEdgeGallery() {
       if (!mainRef.current || !thumbsRef.current) return
 
       thumbs = new Splide(thumbsRef.current, {
+      label: (thumbsRef.current as HTMLElement | null)?.dataset.label,
         type:         'slide',
         rewind:       true,
         gap:          '0.5rem',
@@ -63,6 +64,7 @@ export function LiveEdgeGallery() {
       })
 
       splideMain.current = new Splide(mainRef.current, {
+      label: (mainRef.current as HTMLElement | null)?.dataset.label,
         type:         'loop',
         perPage:      3,
         perMove:      1,
@@ -107,19 +109,19 @@ export function LiveEdgeGallery() {
     <section className="bg-gmt-charcoal py-24 md:py-32 overflow-hidden">
       {/* Section header */}
       <div className="mb-14 text-center px-6">
-        <p className="font-body text-xs tracking-[0.12em] uppercase text-gmt-green mb-3">Our Work</p>
+        <p className="font-body text-xs tracking-[0.12em] uppercase text-gmt-sage mb-3">Our Work</p>
         <h2 className="font-display text-4xl md:text-5xl text-white">Live Edge Gallery</h2>
-        <p className="font-body text-gmt-stone text-base mt-4 max-w-xl mx-auto">
+        <p className="font-body text-white/70 text-base mt-4 max-w-xl mx-auto">
           Every piece is one of a kind. Browse live edge tables we&rsquo;ve built for clients across New England.
         </p>
       </div>
 
       {/* Main slider */}
-      <div ref={mainRef} className="splide splide-gmt-main" aria-label="Live edge table gallery">
+      <div ref={mainRef} className="splide splide-gmt-main" aria-label="Live edge table gallery" data-label="Live edge table gallery">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <button
                   className="block w-full md:cursor-pointer cursor-zoom-in"
                   onClick={(e) => {
@@ -145,18 +147,18 @@ export function LiveEdgeGallery() {
                     />
                   </div>
                 </button>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
       {/* Thumbnail nav */}
-      <div ref={thumbsRef} className="splide splide-gmt-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails">
+      <div ref={thumbsRef} className="splide splide-gmt-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails" data-label="Gallery thumbnails">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <div className="relative w-[72px] h-[72px] md:w-[72px] md:h-[72px] overflow-hidden rounded-sm cursor-pointer">
                   <Image
                     src={image.src}
@@ -166,9 +168,9 @@ export function LiveEdgeGallery() {
                     className="object-cover"
                   />
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
@@ -184,7 +186,7 @@ export function LiveEdgeGallery() {
           transform: scale(1);
         }
         .splide-gmt-main .splide__arrow {
-          background: rgba(0,148,64,0.9);
+          background: rgba(0,125,53,0.9);
           width: 44px;
           height: 44px;
           border-radius: 2px;
@@ -215,7 +217,7 @@ export function LiveEdgeGallery() {
         }
         .splide-gmt-thumbs .splide__slide.is-active {
           opacity: 1;
-          outline: 2px solid #009440;
+          outline: 2px solid #007D35;
           outline-offset: 2px;
           border-radius: 2px;
         }

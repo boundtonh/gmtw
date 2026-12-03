@@ -45,9 +45,12 @@ export function HowItWorks({ ctaHref = '/estimate' }: HowItWorksProps) {
           {steps.map((step, index) => (
             <RevealOnScroll key={step.number} delay={index * 0.1}>
               <div>
-                <p className="font-display text-5xl text-gmt-green/20 mb-4 leading-none">
-                  {step.number}
-                </p>
+                {/* Decorative step number — order is conveyed by the list of h3s */}
+                <span
+                  aria-hidden="true"
+                  data-step={step.number}
+                  className="block font-display text-5xl text-gmt-green/20 mb-4 leading-none before:content-[attr(data-step)]"
+                />
                 <h3 className="font-body font-medium text-gmt-forest text-lg">
                   {step.title}
                 </h3>

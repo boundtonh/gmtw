@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'gmt-green':    '#009440',
+        'gmt-green':    '#007D35', // darkened from #009440 for WCAG AA contrast (5.27:1 w/ white)
         'gmt-cream':    '#F7F5F0',
         'gmt-offwhite': '#FAFAF7',
         'gmt-mist':     '#EFF5EC',

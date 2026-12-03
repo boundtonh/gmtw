@@ -35,6 +35,7 @@ export function GallerySection() {
       if (!mainRef.current || !thumbsRef.current) return
 
       thumbs = new Splide(thumbsRef.current, {
+      label: (thumbsRef.current as HTMLElement | null)?.dataset.label,
         type:         'slide',
         rewind:       true,
         gap:          '0.5rem',
@@ -50,6 +51,7 @@ export function GallerySection() {
       })
 
       splideMain.current = new Splide(mainRef.current, {
+      label: (mainRef.current as HTMLElement | null)?.dataset.label,
         type:         'loop',
         perPage:      3,
         perMove:      1,
@@ -98,11 +100,11 @@ export function GallerySection() {
       </div>
 
       {/* Main slider */}
-      <div ref={mainRef} className="splide splide-pwpo-main" aria-label="Pieces we're proud of gallery">
+      <div ref={mainRef} className="splide splide-pwpo-main" aria-label="Pieces we're proud of gallery" data-label="Pieces we're proud of gallery">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <button
                   className="block w-full md:cursor-pointer cursor-zoom-in"
                   onClick={(e) => {
@@ -127,18 +129,18 @@ export function GallerySection() {
                     />
                   </div>
                 </button>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
       {/* Thumbnail nav */}
-      <div ref={thumbsRef} className="splide splide-pwpo-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails">
+      <div ref={thumbsRef} className="splide splide-pwpo-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails" data-label="Gallery thumbnails">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <div className="relative w-[72px] h-[72px] overflow-hidden rounded-sm cursor-pointer">
                   <Image
                     src={image.src}
@@ -148,9 +150,9 @@ export function GallerySection() {
                     className="object-cover"
                   />
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
@@ -166,7 +168,7 @@ export function GallerySection() {
           transform: scale(1);
         }
         .splide-pwpo-main .splide__arrow {
-          background: rgba(0,148,64,0.9);
+          background: rgba(0,125,53,0.9);
           width: 44px;
           height: 44px;
           border-radius: 2px;
@@ -197,7 +199,7 @@ export function GallerySection() {
         }
         .splide-pwpo-thumbs .splide__slide.is-active {
           opacity: 1;
-          outline: 2px solid #009440;
+          outline: 2px solid #007D35;
           outline-offset: 2px;
           border-radius: 2px;
         }

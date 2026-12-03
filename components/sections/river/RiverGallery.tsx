@@ -56,6 +56,7 @@ export function RiverGallery() {
       if (!mainRef.current || !thumbsRef.current) return
 
       thumbs = new Splide(thumbsRef.current, {
+      label: (thumbsRef.current as HTMLElement | null)?.dataset.label,
         type:         'slide',
         rewind:       true,
         gap:          '0.5rem',
@@ -71,6 +72,7 @@ export function RiverGallery() {
       })
 
       splideMain.current = new Splide(mainRef.current, {
+      label: (mainRef.current as HTMLElement | null)?.dataset.label,
         type:         'loop',
         perPage:      3,
         perMove:      1,
@@ -110,18 +112,18 @@ export function RiverGallery() {
   return (
     <section className="bg-gmt-charcoal py-24 md:py-32 overflow-hidden">
       <div className="mb-14 text-center px-6">
-        <p className="font-body text-xs tracking-[0.12em] uppercase text-gmt-green mb-3">Our Work</p>
+        <p className="font-body text-xs tracking-[0.12em] uppercase text-gmt-sage mb-3">Our Work</p>
         <h2 className="font-display text-4xl md:text-5xl text-white">River Table Gallery</h2>
-        <p className="font-body text-gmt-stone text-base mt-4 max-w-xl mx-auto">
+        <p className="font-body text-white/70 text-base mt-4 max-w-xl mx-auto">
           Every river table is a one-of-a-kind piece. Browse examples we&rsquo;ve built for clients across New England.
         </p>
       </div>
 
-      <div ref={mainRef} className="splide splide-river-main" aria-label="River table gallery">
+      <div ref={mainRef} className="splide splide-river-main" aria-label="River table gallery" data-label="River table gallery">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <button
                   className="block w-full md:cursor-pointer cursor-zoom-in"
                   onClick={(e) => {
@@ -140,23 +142,23 @@ export function RiverGallery() {
                     <Image src={image.src} width={0} height={0} sizes="(max-width: 768px) 80vw, 40vw" alt={image.alt} className="w-full h-auto" />
                   </div>
                 </button>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
-      <div ref={thumbsRef} className="splide splide-river-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails">
+      <div ref={thumbsRef} className="splide splide-river-thumbs mt-5 px-8 md:px-16" aria-label="Gallery thumbnails" data-label="Gallery thumbnails">
         <div className="splide__track">
-          <ul className="splide__list">
+          <div className="splide__list">
             {GALLERY_IMAGES.map((image, index) => (
-              <li key={index} className="splide__slide">
+              <div key={index} className="splide__slide">
                 <div className="relative w-[72px] h-[72px] overflow-hidden rounded-sm cursor-pointer">
                   <Image src={image.src} fill alt="" sizes="72px" className="object-cover" />
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
@@ -171,7 +173,7 @@ export function RiverGallery() {
           transform: scale(1);
         }
         .splide-river-main .splide__arrow {
-          background: rgba(0,148,64,0.9);
+          background: rgba(0,125,53,0.9);
           width: 44px;
           height: 44px;
           border-radius: 2px;
@@ -186,7 +188,7 @@ export function RiverGallery() {
         .splide-river-thumbs .splide__slide { opacity: 0.45; transition: opacity 0.3s ease; }
         .splide-river-thumbs .splide__slide.is-active {
           opacity: 1;
-          outline: 2px solid #009440;
+          outline: 2px solid #007D35;
           outline-offset: 2px;
           border-radius: 2px;
         }

@@ -27,10 +27,10 @@ export function EstimatePromo() {
                 Build Your Table Online<br />Get An Instant Quote
               </h2>
 
-              <div className="mb-8">
-                <p className="font-display text-2xl text-gmt-green leading-none">2–3</p>
-                <p className="font-body text-xs text-gmt-stone tracking-[0.12em] uppercase mt-1">Minutes</p>
-              </div>
+              <dl className="mb-8 flex flex-col-reverse items-center lg:items-start">
+                <dt className="font-body text-xs text-gmt-stone tracking-[0.12em] uppercase mt-1">Minutes</dt>
+                <dd className="font-display text-2xl text-gmt-green leading-none">2–3</dd>
+              </dl>
 
               <p className="font-body text-base text-gmt-stone leading-relaxed max-w-md mb-8 lg:max-w-none">
                 Our online estimator walks you through every detail of your custom piece — wood, dimensions, epoxy, edge, and base. Tell us exactly what you want and get an accurate quote without a phone call or showroom visit.

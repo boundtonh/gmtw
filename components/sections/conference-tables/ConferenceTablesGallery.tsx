@@ -35,6 +35,7 @@ export function ConferenceTablesGallery() {
     if (!mainRef.current) return
 
     const main = new Splide(mainRef.current, {
+      label: (mainRef.current as HTMLElement | null)?.dataset.label,
       type: 'loop',
       perPage: 1,
       perMove: 1,
@@ -60,6 +61,7 @@ export function ConferenceTablesGallery() {
     mainSplideRef.current = main
 
     const thumbnails = new Splide(thumbRef.current!, {
+      label: (thumbRef.current as HTMLElement | null)?.dataset.label,
       type: 'slide',
       rewind: true,
       perPage: 5,
@@ -118,11 +120,11 @@ export function ConferenceTablesGallery() {
     <section className="bg-gmt-cream py-16 md:py-20">
       <Container>
         {/* Main Slider */}
-        <div ref={mainRef} className="splide">
+        <div ref={mainRef} className="splide" aria-label="Conference table gallery" data-label="Conference table gallery">
           <div className="splide__track">
-            <ul className="splide__list">
+            <div className="splide__list">
               {GALLERY_IMAGES.map((image, index) => (
-                <li key={index} className="splide__slide cursor-pointer">
+                <div key={index} className="splide__slide cursor-pointer">
                   <div className="relative w-full aspect-square rounded-sm overflow-hidden">
                     <Image
                       src={image.src}
@@ -132,18 +134,18 @@ export function ConferenceTablesGallery() {
                       sizes="(max-width: 768px) 80vw, 40vw"
                     />
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
         {/* Thumbnails */}
-        <div ref={thumbRef} className="splide mt-8">
+        <div ref={thumbRef} className="splide mt-8" aria-label="Conference table gallery thumbnails" data-label="Conference table gallery thumbnails">
           <div className="splide__track">
-            <ul className="splide__list">
+            <div className="splide__list">
               {GALLERY_IMAGES.map((image, index) => (
-                <li key={index} className="splide__slide cursor-pointer">
+                <div key={index} className="splide__slide cursor-pointer">
                   <div className="relative w-full aspect-square rounded-sm overflow-hidden ring-2 ring-transparent hover:ring-gmt-green transition-all">
                     <Image
                       src={image.src}
@@ -153,9 +155,9 @@ export function ConferenceTablesGallery() {
                       sizes="(max-width: 768px) 20vw, 10vw"
                     />
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </Container>

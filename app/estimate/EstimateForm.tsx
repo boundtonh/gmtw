@@ -451,7 +451,7 @@ export function EstimateForm() {
       </Suspense>
       <Container>
         {/* Step indicator dots */}
-        <div className="flex justify-center gap-3 mb-12">
+        <div className="flex justify-center gap-3 mb-12" aria-hidden="true">
           {STEPS.map((_, index) => (
             <div
               key={index}
@@ -463,7 +463,6 @@ export function EstimateForm() {
                     ? 'bg-gmt-green/60'
                     : 'bg-gmt-stone/30'
               )}
-              aria-label={`Step ${index + 1}`}
             />
           ))}
         </div>

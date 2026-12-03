@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 declare global {
   interface Window {
@@ -18,6 +18,7 @@ interface ContactFormBannerProps {
 }
 
 export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps) {
+  const fid = useId()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -102,7 +103,10 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name */}
               <div>
+                <label htmlFor={`${fid}-name`} className="sr-only">Your Name</label>
                 <input
+                  id={`${fid}-name`}
+                  aria-required="true"
                   type="text"
                   name="name"
                   placeholder="Your Name"
@@ -115,7 +119,10 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
 
               {/* Email */}
               <div>
+                <label htmlFor={`${fid}-email`} className="sr-only">Email Address</label>
                 <input
+                  id={`${fid}-email`}
+                  aria-required="true"
                   type="email"
                   name="email"
                   placeholder="Email Address"
@@ -128,7 +135,10 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
 
               {/* Phone */}
               <div>
+                <label htmlFor={`${fid}-phone`} className="sr-only">Phone Number</label>
                 <input
+                  id={`${fid}-phone`}
+                  aria-required="true"
                   type="tel"
                   name="phone"
                   placeholder="Phone Number"
@@ -141,7 +151,10 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
 
               {/* City */}
               <div>
+                <label htmlFor={`${fid}-city`} className="sr-only">City</label>
                 <input
+                  id={`${fid}-city`}
+                  aria-required="true"
                   type="text"
                   name="city"
                   placeholder="City"
@@ -154,7 +167,9 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
 
               {/* How Did You Hear About Us */}
               <div>
+                <label htmlFor={`${fid}-hearAboutUs`} className="sr-only">How Did You Hear About Us?</label>
                 <select
+                  id={`${fid}-hearAboutUs`}
                   name="hearAboutUs"
                   value={formData.hearAboutUs}
                   onChange={handleChange}
@@ -172,7 +187,10 @@ export function ContactFormBanner({ headline, subtitle }: ContactFormBannerProps
 
               {/* Project Details */}
               <div>
+                <label htmlFor={`${fid}-project`} className="sr-only">Tell Us About Your Project</label>
                 <textarea
+                  id={`${fid}-project`}
+                  aria-required="true"
                   name="project"
                   placeholder="Tell Us About Your Project"
                   value={formData.project}
