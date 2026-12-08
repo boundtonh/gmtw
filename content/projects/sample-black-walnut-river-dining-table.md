@@ -1,7 +1,7 @@
 ---
 title: Black Walnut River Dining Table
 date: 2026-11-18
-published: false
+published: true
 thumbnail: /images/pieces-proud-of/pwpo2.jpg
 video: /videos/Hero-Mobile.mp4
 pieceType: river-tables
