@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import basesData from '@/content/galleries/table-bases.json'
+import { baseImages } from '@/lib/galleries'
 
 type Category = 'standard' | 'elegant' | 'wood'
 
@@ -14,60 +16,12 @@ const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'wood',     label: 'Handcrafted Wood' },
 ]
 
-const STANDARD_BASES = [
-  { src: '/images/bases/iron-trapezoid.webp',    alt: 'Iron Trapezoid base',    label: 'Iron Trapezoid' },
-  { src: '/images/bases/iron-a-frame.webp',      alt: 'Iron A-Frame base',      label: 'Iron A-Frame' },
-  { src: '/images/bases/iron-h-design.webp',     alt: 'Iron H-Design base',     label: 'Iron H-Design' },
-  { src: '/images/bases/rectangle.webp',         alt: 'Rectangle iron base',    label: 'Rectangle' },
-  { src: '/images/bases/reverse-trapezoid.webp', alt: 'Reverse Trapezoid base', label: 'Reverse Trapezoid' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/table-bases.json
+const STANDARD_BASES = baseImages(basesData.standard)
 
-const ELEGANT_BASES = [
-  { src: '/images/bases/Flowyline/Haru.jpg',                      alt: 'Haru premium iron base',               label: 'Haru' },
-  { src: '/images/bases/Flowyline/Haru-Pedestal.jpg',             alt: 'Haru Pedestal premium iron base',      label: 'Haru Pedestal' },
-  { src: '/images/bases/Flowyline/Lithe.jpg',                     alt: 'Lithe premium iron base',              label: 'Lithe' },
-  { src: '/images/bases/Flowyline/Lithe-dining.jpg',              alt: 'Lithe Dining iron base',               label: 'Lithe Dining' },
-  { src: '/images/bases/Flowyline/Namu.jpg',                      alt: 'Namu premium iron base',               label: 'Namu' },
-  { src: '/images/bases/Flowyline/Namu-coffee.jpg',               alt: 'Namu Coffee premium iron base',        label: 'Namu Coffee' },
-  { src: '/images/bases/Flowyline/Wineglass.jpg',                 alt: 'Wineglass premium iron base',          label: 'Wineglass' },
-  { src: '/images/bases/Flowyline/Wishbone.jpg',                  alt: 'Wishbone premium iron base',           label: 'Wishbone' },
-  { src: '/images/bases/Flowyline/Wishbone-Pedestal.jpg',         alt: 'Wishbone Pedestal iron base',          label: 'Wishbone Pedestal' },
-  { src: '/images/bases/Flowyline/Wishbone-coffee-pedestal.jpg',  alt: 'Wishbone Coffee Pedestal',             label: 'Wishbone Coffee Pedestal' },
-  { src: '/images/bases/Flowyline/Tulipe-Dining.webp',            alt: 'Tulipe Dining premium iron base',      label: 'Tulipe Dining' },
-  { src: '/images/bases/Flowyline/Tulipe-Pedestal.webp',          alt: 'Tulipe Pedestal iron base',            label: 'Tulipe Pedestal' },
-  { src: '/images/bases/Flowyline/Tulipe.jpg',                    alt: 'Tulipe premium iron base',             label: 'Tulipe' },
-  { src: '/images/bases/Flowyline/Cleo.jpg',                      alt: 'Cleo premium iron base',               label: 'Cleo' },
-  { src: '/images/bases/Flowyline/Curva.jpg',                     alt: 'Curva premium iron base',              label: 'Curva' },
-  { src: '/images/bases/Flowyline/Draco.jpg',                     alt: 'Draco premium iron base',              label: 'Draco' },
-  { src: '/images/bases/Flowyline/GMT-Draco.jpg',                 alt: 'GMT Draco custom iron base',           label: 'GMT Draco' },
-  { src: '/images/bases/Flowyline/Draco-coffee.jpg',              alt: 'Draco Coffee iron base',               label: 'Draco Coffee' },
-  { src: '/images/bases/Flowyline/Faras.jpg',                     alt: 'Faras premium iron base',              label: 'Faras' },
-  { src: '/images/bases/Flowyline/Kheops.jpg',                    alt: 'Kheops premium iron base',             label: 'Kheops' },
-  { src: '/images/bases/Flowyline/Kheops-coffee.jpg',             alt: 'Kheops Coffee iron base',              label: 'Kheops Coffee' },
-  { src: '/images/bases/Flowyline/kheops-cookie.jpg',             alt: 'Kheops Cookie iron base',              label: 'Kheops Cookie' },
-  { src: '/images/bases/Flowyline/Luma.jpg',                      alt: 'Luma premium iron base',               label: 'Luma' },
-  { src: '/images/bases/Flowyline/Mamba.jpg',                     alt: 'Mamba premium iron base',              label: 'Mamba' },
-  { src: '/images/bases/Flowyline/Norah.jpg',                     alt: 'Norah premium iron base',              label: 'Norah' },
-  { src: '/images/bases/Flowyline/Norah-Dining.jpg',              alt: 'Norah Dining iron base',               label: 'Norah Dining' },
-  { src: '/images/bases/Flowyline/Nura.jpg',                      alt: 'Nura premium iron base',               label: 'Nura' },
-  { src: '/images/bases/Flowyline/Oria.jpg',                      alt: 'Oria premium iron base',               label: 'Oria' },
-  { src: '/images/bases/Flowyline/Suma.jpg',                      alt: 'Suma premium iron base',               label: 'Suma' },
-  { src: '/images/bases/Flowyline/Udo.jpg',                       alt: 'Udo premium iron base',                label: 'Udo' },
-  { src: '/images/bases/Flowyline/Uta.jpg',                       alt: 'Uta premium iron base',                label: 'Uta' },
-  { src: '/images/bases/Flowyline/Uzar.jpg',                      alt: 'Uzar premium iron base',               label: 'Uzar' },
-  { src: '/images/bases/Flowyline/Xeni.jpg',                      alt: 'Xeni premium iron base',               label: 'Xeni' },
-  { src: '/images/bases/Flowyline/Yami.jpg',                      alt: 'Yami premium iron base',               label: 'Yami' },
-  { src: '/images/bases/Flowyline/Yami-Dining.jpg',               alt: 'Yami Dining iron base',                label: 'Yami Dining' },
-  { src: '/images/bases/Flowyline/Akro-GOLD.jpg',                 alt: 'Akro Gold premium iron base',          label: 'Akro Gold' },
-  { src: '/images/bases/Flowyline/Botas.jpg',                     alt: 'Botas premium iron base',              label: 'Botas' },
-]
+const ELEGANT_BASES = baseImages(basesData.elegant)
 
-const WOOD_BASES = [
-  { src: '/images/bases/slab-post-tressle.webp',  alt: 'Slab Post Trestle wood base',   label: 'Slab Post Trestle' },
-  { src: '/images/bases/arch-trestle.webp',        alt: 'Arch Trestle wood base',        label: 'Arch Trestle' },
-  { src: '/images/bases/stump-base.webp',          alt: 'Stump Base wood base',          label: 'Stump Base' },
-  { src: '/images/bases/classic-turned-legs.webp', alt: 'Classic Turned Legs wood base', label: 'Classic Turned Legs' },
-]
+const WOOD_BASES = baseImages(basesData.wood)
 
 const GALLERIES = { standard: STANDARD_BASES, elegant: ELEGANT_BASES, wood: WOOD_BASES }
 

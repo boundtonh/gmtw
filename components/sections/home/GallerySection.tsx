@@ -5,19 +5,11 @@ import Image from 'next/image'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/home.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/pieces-proud-of/pwpo1.jpg',  alt: 'Custom live edge dining table — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo2.jpg',  alt: 'Custom river table with epoxy — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo3.jpg',  alt: 'Custom ocean table detail — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo4.jpg',  alt: 'Custom wood furniture piece — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo5.jpg',  alt: 'Custom river table — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo6.jpg',  alt: 'Custom live edge bench — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo7.jpeg', alt: 'Custom furniture detail — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo8.jpg',  alt: 'Custom wood furniture piece — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo9.jpg',  alt: 'Custom furniture showcase — Green Mountain Tableworx' },
-  { src: '/images/pieces-proud-of/pwpo10.jpg', alt: 'Custom furniture piece — Green Mountain Tableworx' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/home.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function GallerySection() {
   const mainRef         = useRef<HTMLDivElement>(null)

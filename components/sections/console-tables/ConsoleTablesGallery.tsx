@@ -4,14 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/console-tables.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/console-tables/con1.webp', alt: 'Custom live edge console table', title: 'Live Edge Console Table' },
-  { src: '/images/furniture-types/console-tables/con2.webp', alt: 'Handcrafted wood console table', title: 'Handcrafted Console Table' },
-  { src: '/images/furniture-types/console-tables/con3.webp', alt: 'Entryway console table in walnut', title: 'Walnut Entryway Console' },
-  { src: '/images/furniture-types/console-tables/con4.webp', alt: 'Behind-sofa console table', title: 'Behind-Sofa Console' },
-  { src: '/images/furniture-types/console-tables/con5.webp', alt: 'Custom console table with natural grain', title: 'Natural Grain Console Table' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/console-tables.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function ConsoleTablesGallery() {
   const mainRef = useRef(null)

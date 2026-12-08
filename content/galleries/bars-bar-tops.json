@@ -1,0 +1,48 @@
+{
+  "images": [
+    {
+      "image": "/images/furniture-types/bar-tops/bt1.webp",
+      "alt": "Custom live edge bar top"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt2.webp",
+      "alt": "River epoxy bar top"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt3.webp",
+      "alt": "Walnut bar top with natural grain"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt4.webp",
+      "alt": "Standalone home bar with wood top"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt5.webp",
+      "alt": "Custom bar top with ocean epoxy"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt6.webp",
+      "alt": "Commercial bar surface in live edge"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt7.webp",
+      "alt": "Bar top with straight edge profile"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt8.webp",
+      "alt": "Custom bar top installation"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt-walnut-river-rock-lit.jpg",
+      "alt": "Black walnut live edge river rock lit bar top"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt-maple-live-edge.jpg",
+      "alt": "Live edge maple bar top"
+    },
+    {
+      "image": "/images/furniture-types/bar-tops/bt-maple-river-rock-pearl.jpg",
+      "alt": "Maple live edge river rock on pearl bar top"
+    }
+  ]
+}

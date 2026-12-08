@@ -1,0 +1,24 @@
+{
+  "images": [
+    {
+      "image": "/images/furniture-types/benches/b1.webp",
+      "alt": "Custom live edge bench"
+    },
+    {
+      "image": "/images/furniture-types/benches/b2.webp",
+      "alt": "Handcrafted wood bench"
+    },
+    {
+      "image": "/images/furniture-types/benches/b3.webp",
+      "alt": "Custom bench with natural finish"
+    },
+    {
+      "image": "/images/furniture-types/benches/b4.webp",
+      "alt": "Live edge dining bench"
+    },
+    {
+      "image": "/images/furniture-types/benches/b5.webp",
+      "alt": "Entryway bench with wood grain"
+    }
+  ]
+}

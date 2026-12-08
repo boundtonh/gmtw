@@ -4,22 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/floating-shelves-mantels.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/mantels/mantel-boards-100.png', alt: 'Custom wood mantel slab', title: 'Custom Mantel Slab' },
-  { src: '/images/furniture-types/mantels/mantel-boards-178.png', alt: 'Handcrafted floating shelf', title: 'Floating Shelf' },
-  { src: '/images/furniture-types/mantels/IMG_3818.jpg', alt: 'Fireplace mantel installation', title: 'Fireplace Mantel' },
-  { src: '/images/furniture-types/mantels/IMG_3819.jpg', alt: 'Custom wood fireplace mantel', title: 'Custom Fireplace Mantel' },
-  { src: '/images/furniture-types/mantels/IMG_3820.jpg', alt: 'Live edge mantel with natural grain', title: 'Live Edge Mantel' },
-  { src: '/images/furniture-types/mantels/IMG_3821.jpg', alt: 'Wood mantel on stone fireplace', title: 'Mantel on Stone Fireplace' },
-  { src: '/images/furniture-types/mantels/IMG_8443.jpg', alt: 'Custom floating shelf installation', title: 'Floating Shelf Installation' },
-  { src: '/images/furniture-types/mantels/IMG_9495.jpg', alt: 'Wood shelf with concealed hardware', title: 'Concealed Hardware Shelf' },
-  { src: '/images/furniture-types/mantels/mantel-rod-mount.png', alt: 'Mantel mounted with hidden rods', title: 'Rod-Mount Mantel' },
-  { src: '/images/furniture-types/mantels/mantel-corbels.png', alt: 'Live edge mantel with corbels', title: 'Mantel with Corbels' },
-  { src: '/images/furniture-types/mantels/thumbnail_IMG_4159.jpg', alt: 'Custom mantel detail', title: 'Mantel Detail' },
-  { src: '/images/furniture-types/mantels/thumbnail_IMG_4160.jpg', alt: 'Floating shelf in walnut', title: 'Walnut Floating Shelf' },
-  { src: '/images/furniture-types/mantels/thumbnail_IMG_4161.jpg', alt: 'Custom wood shelf with natural finish', title: 'Natural Finish Shelf' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/floating-shelves-mantels.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function ShelvesGallery() {
   const mainRef = useRef(null)

@@ -4,17 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/conference-tables.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/conference-tables/359f5f43-de75-4717-a146-d34ea97c6eac.jpg', alt: 'Custom conference table — Green Mountain Tableworx', title: 'Custom Conference Table' },
-  { src: '/images/furniture-types/conference-tables/IMG_4487 (1).jpeg', alt: 'Handcrafted conference table', title: 'Handcrafted Conference Table' },
-  { src: '/images/furniture-types/conference-tables/delResearch.jpg', alt: 'Conference table with live edge', title: 'Live Edge Conference Table' },
-  { src: '/images/furniture-types/conference-tables/thumbnail_Boards Image_Original.jpg', alt: 'Conference table with boards design', title: 'Boards Design Table' },
-  { src: '/images/furniture-types/conference-tables/thumbnail_Boards Image_Original (1).jpg', alt: 'Conference table boards pattern', title: 'Boards Pattern Table' },
-  { src: '/images/furniture-types/conference-tables/thumbnail_Cherry w- copper.jpg', alt: 'Cherry and copper conference table', title: 'Cherry & Copper Table' },
-  { src: '/images/furniture-types/conference-tables/thumbnail_IMG_1569_Original.jpg', alt: 'Custom conference table detail', title: 'Conference Table Detail' },
-  { src: '/images/furniture-types/conference-tables/thumbnail_IMG_4017_Original.jpg', alt: 'Conference table finish detail', title: 'Table Finish' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/conference-tables.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function ConferenceTablesGallery() {
   const mainRef = useRef(null)

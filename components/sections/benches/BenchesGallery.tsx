@@ -4,14 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/benches.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/benches/b1.webp', alt: 'Custom live edge bench', title: 'Live Edge Bench' },
-  { src: '/images/furniture-types/benches/b2.webp', alt: 'Handcrafted wood bench', title: 'Handcrafted Wood Bench' },
-  { src: '/images/furniture-types/benches/b3.webp', alt: 'Custom bench with natural finish', title: 'Natural Finish Bench' },
-  { src: '/images/furniture-types/benches/b4.webp', alt: 'Live edge dining bench', title: 'Dining Bench' },
-  { src: '/images/furniture-types/benches/b5.webp', alt: 'Entryway bench with wood grain', title: 'Entryway Bench' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/benches.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function BenchesGallery() {
   const mainRef = useRef(null)

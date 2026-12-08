@@ -1,0 +1,24 @@
+{
+  "images": [
+    {
+      "image": "/images/furniture-types/console-tables/con1.webp",
+      "alt": "Custom live edge console table"
+    },
+    {
+      "image": "/images/furniture-types/console-tables/con2.webp",
+      "alt": "Handcrafted wood console table"
+    },
+    {
+      "image": "/images/furniture-types/console-tables/con3.webp",
+      "alt": "Entryway console table in walnut"
+    },
+    {
+      "image": "/images/furniture-types/console-tables/con4.webp",
+      "alt": "Behind-sofa console table"
+    },
+    {
+      "image": "/images/furniture-types/console-tables/con5.webp",
+      "alt": "Custom console table with natural grain"
+    }
+  ]
+}

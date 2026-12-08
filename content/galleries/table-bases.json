@@ -1,0 +1,238 @@
+{
+  "standard": [
+    {
+      "image": "/images/bases/iron-trapezoid.webp",
+      "name": "Iron Trapezoid",
+      "alt": "Iron Trapezoid base"
+    },
+    {
+      "image": "/images/bases/iron-a-frame.webp",
+      "name": "Iron A-Frame",
+      "alt": "Iron A-Frame base"
+    },
+    {
+      "image": "/images/bases/iron-h-design.webp",
+      "name": "Iron H-Design",
+      "alt": "Iron H-Design base"
+    },
+    {
+      "image": "/images/bases/rectangle.webp",
+      "name": "Rectangle",
+      "alt": "Rectangle iron base"
+    },
+    {
+      "image": "/images/bases/reverse-trapezoid.webp",
+      "name": "Reverse Trapezoid",
+      "alt": "Reverse Trapezoid base"
+    }
+  ],
+  "elegant": [
+    {
+      "image": "/images/bases/Flowyline/Haru.jpg",
+      "name": "Haru",
+      "alt": "Haru premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Haru-Pedestal.jpg",
+      "name": "Haru Pedestal",
+      "alt": "Haru Pedestal premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Lithe.jpg",
+      "name": "Lithe",
+      "alt": "Lithe premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Lithe-dining.jpg",
+      "name": "Lithe Dining",
+      "alt": "Lithe Dining iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Namu.jpg",
+      "name": "Namu",
+      "alt": "Namu premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Namu-coffee.jpg",
+      "name": "Namu Coffee",
+      "alt": "Namu Coffee premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Wineglass.jpg",
+      "name": "Wineglass",
+      "alt": "Wineglass premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Wishbone.jpg",
+      "name": "Wishbone",
+      "alt": "Wishbone premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Wishbone-Pedestal.jpg",
+      "name": "Wishbone Pedestal",
+      "alt": "Wishbone Pedestal iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Wishbone-coffee-pedestal.jpg",
+      "name": "Wishbone Coffee Pedestal",
+      "alt": "Wishbone Coffee Pedestal"
+    },
+    {
+      "image": "/images/bases/Flowyline/Tulipe-Dining.webp",
+      "name": "Tulipe Dining",
+      "alt": "Tulipe Dining premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Tulipe-Pedestal.webp",
+      "name": "Tulipe Pedestal",
+      "alt": "Tulipe Pedestal iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Tulipe.jpg",
+      "name": "Tulipe",
+      "alt": "Tulipe premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Cleo.jpg",
+      "name": "Cleo",
+      "alt": "Cleo premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Curva.jpg",
+      "name": "Curva",
+      "alt": "Curva premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Draco.jpg",
+      "name": "Draco",
+      "alt": "Draco premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/GMT-Draco.jpg",
+      "name": "GMT Draco",
+      "alt": "GMT Draco custom iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Draco-coffee.jpg",
+      "name": "Draco Coffee",
+      "alt": "Draco Coffee iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Faras.jpg",
+      "name": "Faras",
+      "alt": "Faras premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Kheops.jpg",
+      "name": "Kheops",
+      "alt": "Kheops premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Kheops-coffee.jpg",
+      "name": "Kheops Coffee",
+      "alt": "Kheops Coffee iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/kheops-cookie.jpg",
+      "name": "Kheops Cookie",
+      "alt": "Kheops Cookie iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Luma.jpg",
+      "name": "Luma",
+      "alt": "Luma premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Mamba.jpg",
+      "name": "Mamba",
+      "alt": "Mamba premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Norah.jpg",
+      "name": "Norah",
+      "alt": "Norah premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Norah-Dining.jpg",
+      "name": "Norah Dining",
+      "alt": "Norah Dining iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Nura.jpg",
+      "name": "Nura",
+      "alt": "Nura premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Oria.jpg",
+      "name": "Oria",
+      "alt": "Oria premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Suma.jpg",
+      "name": "Suma",
+      "alt": "Suma premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Udo.jpg",
+      "name": "Udo",
+      "alt": "Udo premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Uta.jpg",
+      "name": "Uta",
+      "alt": "Uta premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Uzar.jpg",
+      "name": "Uzar",
+      "alt": "Uzar premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Xeni.jpg",
+      "name": "Xeni",
+      "alt": "Xeni premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Yami.jpg",
+      "name": "Yami",
+      "alt": "Yami premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Yami-Dining.jpg",
+      "name": "Yami Dining",
+      "alt": "Yami Dining iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Akro-GOLD.jpg",
+      "name": "Akro Gold",
+      "alt": "Akro Gold premium iron base"
+    },
+    {
+      "image": "/images/bases/Flowyline/Botas.jpg",
+      "name": "Botas",
+      "alt": "Botas premium iron base"
+    }
+  ],
+  "wood": [
+    {
+      "image": "/images/bases/slab-post-tressle.webp",
+      "name": "Slab Post Trestle",
+      "alt": "Slab Post Trestle wood base"
+    },
+    {
+      "image": "/images/bases/arch-trestle.webp",
+      "name": "Arch Trestle",
+      "alt": "Arch Trestle wood base"
+    },
+    {
+      "image": "/images/bases/stump-base.webp",
+      "name": "Stump Base",
+      "alt": "Stump Base wood base"
+    },
+    {
+      "image": "/images/bases/classic-turned-legs.webp",
+      "name": "Classic Turned Legs",
+      "alt": "Classic Turned Legs wood base"
+    }
+  ]
+}

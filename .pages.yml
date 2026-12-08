@@ -1,0 +1,494 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# The client edits project videos and gallery photos at app.pagescms.org. Every save commits to
+# GitHub, which triggers a Vercel rebuild of the site.
+
+# Media root is /public so the existing gallery photos (/images/...) show up in
+# the CMS too. New uploads go into public/media/<section> per field below.
+media:
+  input: public
+  output: /
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [thumbnail, title, date, published]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+        description: e.g. "Black Walnut River Dining Table"
+
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+        description: Turn off to hide this project without deleting it.
+
+      - name: thumbnail
+        label: Thumbnail (vertical photo)
+        type: image
+        required: true
+        description: Vertical cover image, ideally 1080 × 1440 or 1080 × 1920. Shown in the grid and before the video plays.
+        options:
+          path: public/media/projects
+          extensions: [jpg, jpeg, png, webp]
+
+      - name: video
+        label: Video (vertical MP4)
+        type: file
+        required: true
+        description: Vertical MP4, 1080 × 1920, H.264. Keep under ~50 MB (about 60 seconds).
+        options:
+          path: public/media/projects
+          extensions: [mp4]
+
+      - name: captions
+        label: Captions file (optional)
+        type: file
+        description: Optional .vtt subtitles file — recommended if the video has speaking.
+        options:
+          path: public/media/projects
+          extensions: [vtt]
+
+      - name: pieceType
+        label: Piece type
+        type: select
+        options:
+          values:
+            - { value: live-edge-tables, label: Live Edge Table }
+            - { value: river-tables, label: River Table }
+            - { value: ocean-tables, label: Ocean Table }
+            - { value: dining-tables, label: Dining Table }
+            - { value: conference-tables, label: Conference Table }
+            - { value: coffee-tables, label: Coffee Table }
+            - { value: benches, label: Bench }
+            - { value: console-tables, label: Console Table }
+            - { value: countertops-island-tops, label: Countertop / Island Top }
+            - { value: bars-bar-tops, label: Bar / Bar Top }
+            - { value: floating-shelves-mantels, label: Floating Shelf / Mantel }
+            - { value: wall-art-signage, label: Wall Art / Signage }
+            - { value: table-bases, label: Table Base }
+
+      - name: woodSpecies
+        label: Wood species
+        type: string
+        description: e.g. "Black Walnut" — links to the species page when the name matches.
+
+      - name: location
+        label: Showroom
+        type: select
+        options:
+          values:
+            - { value: concord-nh, label: "Concord, NH" }
+            - { value: smithfield-ri, label: "Smithfield, RI" }
+
+      - name: dimensions
+        label: Dimensions
+        type: string
+        description: e.g. 96" × 42"
+
+      - name: body
+        label: Project description
+        type: rich-text
+
+  # ─── Galleries: drag to reorder, add or remove photos ───
+
+  - name: gallery-home
+    label: "Gallery: Homepage"
+    type: file
+    path: content/galleries/home.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/home
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-live-edge-tables
+    label: "Gallery: Live Edge Tables"
+    type: file
+    path: content/galleries/live-edge-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/live-edge-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-river-tables
+    label: "Gallery: River Tables"
+    type: file
+    path: content/galleries/river-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/river-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-ocean-tables
+    label: "Gallery: Ocean Tables"
+    type: file
+    path: content/galleries/ocean-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/ocean-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-dining-tables
+    label: "Gallery: Dining Tables"
+    type: file
+    path: content/galleries/dining-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/dining-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-conference-tables
+    label: "Gallery: Conference Tables"
+    type: file
+    path: content/galleries/conference-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/conference-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-coffee-tables
+    label: "Gallery: Coffee Tables"
+    type: file
+    path: content/galleries/coffee-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/coffee-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-benches
+    label: "Gallery: Benches"
+    type: file
+    path: content/galleries/benches.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/benches
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-console-tables
+    label: "Gallery: Console Tables"
+    type: file
+    path: content/galleries/console-tables.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/console-tables
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-countertops-island-tops
+    label: "Gallery: Countertops & Island Tops"
+    type: file
+    path: content/galleries/countertops-island-tops.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/countertops-island-tops
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-bars-bar-tops
+    label: "Gallery: Bars & Bar Tops"
+    type: file
+    path: content/galleries/bars-bar-tops.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/bars-bar-tops
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-floating-shelves-mantels
+    label: "Gallery: Floating Shelves & Mantels"
+    type: file
+    path: content/galleries/floating-shelves-mantels.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/floating-shelves-mantels
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-wall-art-signage
+    label: "Gallery: Wall Art & Signage"
+    type: file
+    path: content/galleries/wall-art-signage.json
+    format: json
+    fields:
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/wall-art-signage
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+
+  - name: gallery-table-bases
+    label: "Gallery: Table Bases"
+    type: file
+    path: content/galleries/table-bases.json
+    format: json
+    fields:
+      - name: standard
+        label: Standard bases
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Base name
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/table-bases
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+      - name: elegant
+        label: Elegant bases
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Base name
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/table-bases
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"
+      - name: wood
+        label: Wood bases
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Base name
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              path: public/media/galleries/table-bases
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: Describe the piece for Google and screen readers, e.g. "Black walnut river dining table, 96 inches by 42 inches"

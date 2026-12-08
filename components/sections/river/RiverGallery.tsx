@@ -3,42 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/river-tables.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/river/rs=w_1160,h_870-(1).webp', alt: 'Live edge river table with flowing epoxy — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(2).webp', alt: 'River table with custom epoxy color — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(3).webp', alt: 'Handcrafted river dining table — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(4).webp', alt: 'Live edge slabs with epoxy river — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(5).webp', alt: 'Custom river table with epoxy accent — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(6).webp', alt: 'River table for New England home — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(7).webp', alt: 'Epoxy river table with wood base — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_870-(8).webp', alt: 'Custom two slab river table — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_1547.webp', alt: 'Tall live edge river table — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_1547-(1).webp', alt: 'Vertical river table gallery — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_1547-(2).webp', alt: 'Live edge river slab with epoxy — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_1160,h_1547-(3).webp', alt: 'Custom river table showcase — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738.webp', alt: 'River table with colored epoxy inlay — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(1).webp', alt: 'Handcrafted river dining table — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(2).webp', alt: 'Live edge river table with custom base — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(3).webp', alt: 'River table with flowing epoxy design — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(4).webp', alt: 'Two slab river table with epoxy river — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(5).webp', alt: 'Custom river table for dining room — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(6).webp', alt: 'Live edge river slab furniture — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(7).webp', alt: 'Epoxy river table with wood contours — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_738-(8).webp', alt: 'Custom river table New England — Green Mountain Tableworx' },
-  { src: '/images/river/rs=w_984,h_1099.webp', alt: 'Tall live edge river table — Green Mountain Tableworx' },
-  { src: '/images/river/download.webp', alt: 'River table with colored epoxy accent — Green Mountain Tableworx' },
-  { src: '/images/river/download-(1).webp', alt: 'Custom two slab river table — Green Mountain Tableworx' },
-  { src: '/images/river/download-(3).webp', alt: 'Handcrafted river dining furniture — Green Mountain Tableworx' },
-  { src: '/images/river/download-(4).webp', alt: 'River table with epoxy river feature — Green Mountain Tableworx' },
-  { src: '/images/river/download-(5).webp', alt: 'Custom river table with live edges — Green Mountain Tableworx' },
-  { src: '/images/river/download-(6).webp', alt: 'River table gallery piece — Green Mountain Tableworx' },
-  { src: '/images/river/download-(7).webp', alt: 'Two slab river table with epoxy — Green Mountain Tableworx' },
-  { src: '/images/river/download-(8).webp', alt: 'Live edge river slab table — Green Mountain Tableworx' },
-  { src: '/images/river/download-(9).webp', alt: 'Custom river table New England — Green Mountain Tableworx' },
-  { src: '/images/river/download-(10).webp', alt: 'River table with colored epoxy inlay — Green Mountain Tableworx' },
-  { src: '/images/river/river-replace.png', alt: 'Custom river table with blue epoxy — Green Mountain Tableworx' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/river-tables.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function RiverGallery() {
   const mainRef         = useRef<HTMLDivElement>(null)

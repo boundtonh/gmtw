@@ -4,14 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/wall-art-signage.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/signs/s1.webp', alt: 'Custom wood business signage', title: 'Custom Business Sign' },
-  { src: '/images/furniture-types/signs/s2.webp', alt: 'Handcrafted wood wall art', title: 'Handcrafted Wall Art' },
-  { src: '/images/furniture-types/signs/IMG_3223.jpg', alt: 'Custom wood sign — Green Mountain Tableworx', title: 'Custom Wood Sign' },
-  { src: '/images/furniture-types/signs/thumbnail_IMG_2192.jpg', alt: 'Personalized wood wall art piece', title: 'Personalized Wood Art' },
-  { src: '/images/furniture-types/signs/thumbnail_IMG_2243.jpg', alt: 'Custom wood art with natural grain', title: 'Custom Wood Art' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/wall-art-signage.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function WallArtGallery() {
   const mainRef = useRef(null)

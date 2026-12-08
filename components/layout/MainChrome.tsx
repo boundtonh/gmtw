@@ -13,7 +13,7 @@ import { holidayPromotion } from '@/lib/promotions'
 // Routes rendered without the site header/footer
 const CHROMELESS_PREFIXES = ['/ads', '/holiday-savings']
 // Routes where the promo bar should not appear
-const NO_PROMO_PREFIXES = [...CHROMELESS_PREFIXES, '/estimate']
+const NO_PROMO_PREFIXES = [...CHROMELESS_PREFIXES, '/estimate', '/projects']
 // Routes where the mobile "Text us" banner should not appear
 const NO_TOP_BANNER_PREFIXES = ['/estimate']
 

@@ -3,31 +3,14 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/live-edge-tables.json'
+import { galleryImages } from '@/lib/galleries'
 
 // ─── Gallery images ────────────────────────────────────────────────────────────
 // Add client photos here as they arrive.
 // Format: { src: '/images/live-edge/filename.jpg', alt: 'descriptive alt text' }
-const GALLERY_IMAGES = [
-  { src: '/images/live-edge/Live-Edge.jpg',            alt: 'Custom live edge dining table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_870.webp',     alt: 'Handcrafted live edge table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_870-(1).webp', alt: 'Live edge dining table New England — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_965.webp',     alt: 'Custom live edge slab table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_1547.webp',    alt: 'Tall live edge table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_1547-(1).webp', alt: 'Live edge table with natural contours — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_1547-(2).webp', alt: 'Live edge wood slab furniture — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_1547-(3).webp', alt: 'Custom live edge piece — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_1160,h_1547-(4).webp', alt: 'Live edge table handcrafted in New England — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_984,h_738.webp',      alt: 'Live edge dining table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_984,h_738-(1).webp',  alt: 'Custom live edge table with wood base — Green Mountain Tableworx' },
-  { src: '/images/live-edge/rs=w_984,h_767.webp',      alt: 'Live edge slab table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download.webp',             alt: 'Handcrafted live edge furniture — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(1).webp',         alt: 'Live edge table New England — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(2).webp',         alt: 'Custom live edge dining table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(3).webp',         alt: 'Live edge table with natural edge — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(4).webp',         alt: 'Live edge wood table — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(5).webp',         alt: 'Custom live edge piece New England — Green Mountain Tableworx' },
-  { src: '/images/live-edge/download-(6).webp',         alt: 'Handcrafted live edge table — Green Mountain Tableworx' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/live-edge-tables.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function LiveEdgeGallery() {
   const mainRef        = useRef<HTMLDivElement>(null)

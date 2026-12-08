@@ -50,3 +50,27 @@ export interface Promotion {
   couponTerms: string
   choices: PromotionChoice[]
 }
+
+export interface ProjectLink {
+  label: string
+  href?: string
+}
+
+export interface Project {
+  slug: string
+  title: string
+  /** ISO date, YYYY-MM-DD */
+  date: string
+  published: boolean
+  thumbnail: string
+  video: string
+  captions?: string
+  pieceType?: ProjectLink
+  woodSpecies?: ProjectLink
+  location?: ProjectLink
+  dimensions?: string
+  /** Rendered description HTML */
+  bodyHtml: string
+  /** Plain-text description, for meta tags + structured data */
+  excerpt: string
+}

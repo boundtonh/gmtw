@@ -4,19 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/countertops-island-tops.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/countertops/ct-boards-112.png', alt: 'Custom wood countertop slab', title: 'Wood Countertop Slab' },
-  { src: '/images/furniture-types/countertops/ct-boards-5.png', alt: 'Handcrafted wood countertop', title: 'Handcrafted Countertop' },
-  { src: '/images/furniture-types/countertops/IMG_0972.JPG', alt: 'Custom wood countertop installation', title: 'Countertop Installation' },
-  { src: '/images/furniture-types/countertops/ct-olivewood-ocean.jpg', alt: 'Olivewood ocean bar and countertop', title: 'Olivewood Ocean Countertop' },
-  { src: '/images/furniture-types/countertops/ct-pine-bar.png', alt: 'Pine bar counter surface', title: 'Pine Bar Counter' },
-  { src: '/images/furniture-types/countertops/ct-tiki-bar-counter-2.jpg', alt: 'Custom tiki bar countertop', title: 'Tiki Bar Counter' },
-  { src: '/images/furniture-types/countertops/ct-tiki-bar.jpg', alt: 'Live edge tiki bar top', title: 'Live Edge Bar Top' },
-  { src: '/images/furniture-types/countertops/thumbnail_IMG_2426.jpg', alt: 'Custom wood island top', title: 'Custom Island Top' },
-  { src: '/images/furniture-types/countertops/thumbnail_IMG_9460.jpg', alt: 'Wood countertop with live edge', title: 'Live Edge Countertop' },
-  { src: '/images/furniture-types/countertops/thumbnail_IMG_9462.jpg', alt: 'Custom kitchen countertop in wood', title: 'Kitchen Countertop' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/countertops-island-tops.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function CountertopsGallery() {
   const mainRef = useRef(null)

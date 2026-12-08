@@ -4,20 +4,11 @@ import Image from 'next/image'
 import Splide from '@splidejs/splide'
 import { Container } from '@/components/layout/Container'
 import { Lightbox } from '@/components/ui/Lightbox'
+import galleryData from '@/content/galleries/bars-bar-tops.json'
+import { galleryImages } from '@/lib/galleries'
 
-const GALLERY_IMAGES = [
-  { src: '/images/furniture-types/bar-tops/bt1.webp', alt: 'Custom live edge bar top', title: 'Live Edge Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt2.webp', alt: 'River epoxy bar top', title: 'River Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt3.webp', alt: 'Walnut bar top with natural grain', title: 'Walnut Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt4.webp', alt: 'Standalone home bar with wood top', title: 'Home Bar' },
-  { src: '/images/furniture-types/bar-tops/bt5.webp', alt: 'Custom bar top with ocean epoxy', title: 'Ocean Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt6.webp', alt: 'Commercial bar surface in live edge', title: 'Commercial Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt7.webp', alt: 'Bar top with straight edge profile', title: 'Straight Edge Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt8.webp', alt: 'Custom bar top installation', title: 'Custom Bar Installation' },
-  { src: '/images/furniture-types/bar-tops/bt-walnut-river-rock-lit.jpg', alt: 'Black walnut live edge river rock lit bar top', title: 'Walnut River Rock Bar — Lit' },
-  { src: '/images/furniture-types/bar-tops/bt-maple-live-edge.jpg', alt: 'Live edge maple bar top', title: 'Maple Live Edge Bar Top' },
-  { src: '/images/furniture-types/bar-tops/bt-maple-river-rock-pearl.jpg', alt: 'Maple live edge river rock on pearl bar top', title: 'Maple River Rock — Pearl' },
-]
+// Managed in Pages CMS → Galleries → content/galleries/bars-bar-tops.json
+const GALLERY_IMAGES = galleryImages(galleryData)
 
 export function BarsGallery() {
   const mainRef = useRef(null)

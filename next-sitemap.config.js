@@ -4,7 +4,7 @@ module.exports = {
   generateRobotsTxt: true,
   changefreq: 'weekly',
   priority: 0.7,
-  exclude: ['/holiday-savings'],
+  exclude: ['/holiday-savings', '/projects', '/projects/*'],
   robotsTxtOptions: {
     policies: [{ userAgent: '*', allow: '/' }],
   },
